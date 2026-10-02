@@ -1,0 +1,7 @@
+# Repository root only; app-specific rules live in apps/mobile and apps/api.
+/.env
+/.env.*
+/node_modules/
+/dist/
+/coverage/
+.DS_Store

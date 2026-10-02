@@ -1,0 +1,4 @@
+/* Expo アプリ全体に Tailwind の基本・部品・ユーティリティを読み込む。 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

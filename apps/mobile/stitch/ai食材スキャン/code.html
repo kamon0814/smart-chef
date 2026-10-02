@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- AI食材スキャン の画面デザインを確認するための静的プロトタイプ。 -->
+
+<html class="light" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2bee7c",
+              "background-light": "#f6f8f7",
+              "background-dark": "#102218",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<title>AI食材スキャン</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111814] dark:text-white transition-colors duration-300">
+<div class="relative flex min-h-screen w-full flex-col max-w-[480px] mx-auto bg-white dark:bg-background-dark shadow-xl overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="flex items-center bg-white dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<div class="flex size-12 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCeHt-ginE8-MFNppEHnjKdwSXfcwC6GRogXuJ3KeVbp8g2aSHNxvMG2qb4DWnYTERa3-tTCssRPe1KhSGORrBa-rcaiQFBhuduVT1584QCvkJGQTrsMpeh9FcY6pg3AoytbEUlmA4ufbNrV6ye4Ay4IJZHhlEAJS2_0gvHPBQuMwCjZ0xGPD1qeXHZDU84gztZBar7RT8zf3t8H6emgEUT-ZF-vyVOcHYWCFuLtXh0cHD8r-zEnKyE9Obo5J3mwwXOuEz7rRsKD64");'>
+</div>
+</div>
+<div class="flex flex-col flex-1 px-2">
+<p class="text-[#618972] dark:text-gray-400 text-xs font-medium">Welcome back,</p>
+<h2 class="text-[#111814] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Alex</h2>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-background-light dark:bg-white/10 text-[#111814] dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+<!-- Hero Section: Scan Fridge -->
+<div class="px-4 py-6">
+<div class="relative group cursor-pointer">
+<div class="absolute inset-0 bg-primary/20 blur-xl rounded-xl group-hover:bg-primary/30 transition-all"></div>
+<button class="relative flex w-full flex-col items-center justify-center gap-4 rounded-xl bg-primary p-8 shadow-lg shadow-primary/20 hover:scale-[0.98] transition-transform">
+<div class="flex size-20 items-center justify-center rounded-full bg-white text-[#111814] shadow-md">
+<span class="material-symbols-outlined !text-4xl">photo_camera</span>
+</div>
+<div class="text-center">
+<span class="block text-xl font-bold text-[#111814]">Scan Fridge</span>
+<span class="block text-sm font-medium text-[#111814]/70">AI identifies your ingredients</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Inventory Summary Card -->
+<div class="p-4">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 overflow-hidden">
+<div class="w-full bg-center bg-no-repeat aspect-[21/9] bg-cover" data-alt="A clean organized refrigerator interior" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA3a_vQtonfui0PWDJcP3SSSOV9tXj-tr7xMUZ1UU9JHr0-_x6SPxcGVJFM9YqH8x_rK2Y0IvgQv5U3Xp3DEF3LfJSje8w5oUkhGiWGE12XUfC3_HhpGxCd1s4VPmCJ169jYhKvIa3Tp9ROobHczLCsiFaJHuZZzxsWakA85rQPfNjT1g3uoRkZDrux0pTL8h19fETsnftDHP9x4x178VJsvdVG2-nAWKTjijbpIM0GcxCoi_Gwzg4KCGlRuVjxY-Ce0ii2SmJA9h0");'>
+<div class="w-full h-full bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+<span class="text-white text-sm font-medium bg-primary/90 px-2 py-1 rounded">Updated 2h ago</span>
+</div>
+</div>
+<div class="flex w-full flex-col items-stretch justify-center gap-3 p-4">
+<p class="text-[#111814] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">What's in your fridge?</p>
+<div class="flex items-end gap-3 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary"></span>
+<p class="text-[#618972] dark:text-gray-400 text-sm font-medium leading-normal">24 items tracked</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-orange-400"></span>
+<p class="text-orange-600 dark:text-orange-400 text-sm font-bold leading-normal">3 items expiring soon!</p>
+</div>
+</div>
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-[#111814] text-sm font-bold leading-normal hover:bg-primary/90 transition-colors">
+<span class="truncate">View All</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Recipes Banner -->
+<div class="px-4 py-2">
+<div class="flex items-center justify-between p-4 bg-background-light dark:bg-white/5 rounded-xl border border-primary/20">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<p class="text-sm font-bold text-[#111814] dark:text-white">New Recipes Found</p>
+<p class="text-xs text-[#618972] dark:text-gray-400">Based on your current stock</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#618972]">chevron_right</span>
+</div>
+</div>
+<!-- Quick Add Recent Section -->
+<div>
+<h3 class="text-[#111814] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                Quick Add Recent
+            </h3>
+<div class="flex gap-3 px-4 py-3 overflow-x-auto no-scrollbar">
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-white/10 pl-3 pr-4 border border-transparent hover:border-primary/30 cursor-pointer">
+<span class="material-symbols-outlined text-primary !text-[20px]">add_circle</span>
+<p class="text-[#111814] dark:text-white text-sm font-bold leading-normal">Eggs</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-white/10 pl-3 pr-4 border border-transparent hover:border-primary/30 cursor-pointer">
+<span class="material-symbols-outlined text-primary !text-[20px]">add_circle</span>
+<p class="text-[#111814] dark:text-white text-sm font-bold leading-normal">Milk</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-white/10 pl-3 pr-4 border border-transparent hover:border-primary/30 cursor-pointer">
+<span class="material-symbols-outlined text-primary !text-[20px]">add_circle</span>
+<p class="text-[#111814] dark:text-white text-sm font-bold leading-normal">Spinach</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-white/10 pl-3 pr-4 border border-transparent hover:border-primary/30 cursor-pointer">
+<span class="material-symbols-outlined text-primary !text-[20px]">add_circle</span>
+<p class="text-[#111814] dark:text-white text-sm font-bold leading-normal">Tomato</p>
+</div>
+</div>
+</div>
+<!-- Bottom Padding for Navigation Bar -->
+<div class="h-24"></div>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/80 dark:bg-background-dark/80 backdrop-blur-lg border-t border-gray-100 dark:border-white/10 px-6 py-3 flex justify-between items-center z-50">
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined !fill-1">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium">Fridge</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="text-[10px] font-medium">Recipes</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-[10px] font-medium">Shop</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</div>
+</div>
+</div>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-1 {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</body></html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- AIおすすめレシピ一覧 の画面デザインを確認するための静的プロトタイプ。 -->
+
+<html class="light" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIおすすめレシピ一覧</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee7c",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102218",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#111814] dark:text-white">
+<!-- Top Navigation Bar -->
+<div class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">kitchen</span>
+</div>
+<h2 class="text-[#111814] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">AIおすすめレシピ</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-full size-10 bg-transparent text-[#111814] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-3 px-4 py-3 overflow-x-auto no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-5 text-[#111814] font-semibold text-sm shadow-sm transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">auto_awesome</span>
+<span>おすすめ</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1a2e23] border border-black/5 dark:border-white/5 px-5 text-[#111814] dark:text-white text-sm font-medium transition-all hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined text-lg">timer</span>
+<span>時短</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1a2e23] border border-black/5 dark:border-white/5 px-5 text-[#111814] dark:text-white text-sm font-medium transition-all hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined text-lg">favorite</span>
+<span>ヘルシー</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1a2e23] border border-black/5 dark:border-white/5 px-5 text-[#111814] dark:text-white text-sm font-medium transition-all hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined text-lg">restaurant</span>
+<span>メイン</span>
+</button>
+</div>
+</div>
+<!-- Recipe Feed -->
+<main class="p-4 space-y-6 max-w-md mx-auto">
+<!-- Recipe Card 1 -->
+<div class="group relative flex flex-col items-stretch justify-start rounded-xl overflow-hidden shadow-lg bg-white dark:bg-[#1a2e23] transition-transform duration-300 hover:scale-[1.02]">
+<div class="relative w-full aspect-[16/9] overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Delicious creamy spinach pasta with cherry tomatoes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCrdgw7PAHEV63tYhB5eCwD3z4d7ME3FKsrQZu2onYdY30_Qkam7KoA0w3DNaSFKtiLUMvMKDwX6JEWarjITmt_HqqYuwUBkfB-jDh3KovFHAjDM2nAjw_UokB1yDMDWei0yk52nvvG4CwaAFm2Us3mGnNqkFlEKvLJESasS80vC0-krVc8dZQ-8JkjnE_w8NbRgxYtUGlDJWfPT7HdExSPf2zSfGcqwtCIcbJcaRP2w0eUsDfUK-j29HgR-JKp44LiDZZXuhG7IiU");'>
+</div>
+<div class="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[#111814] text-xs font-bold shadow-md">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>4個の材料が一致</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 p-4">
+<h3 class="text-[#111814] dark:text-white text-xl font-bold leading-tight tracking-tight">ほうれん草のクリーミーパスタ</h3>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span class="text-sm font-medium">15分</span>
+</div>
+<button class="flex items-center justify-center rounded-lg h-9 px-5 bg-primary text-[#111814] text-sm font-bold shadow-sm transition-all active:scale-95">
+                        レシピを見る
+                    </button>
+</div>
+</div>
+</div>
+<!-- Recipe Card 2 -->
+<div class="group relative flex flex-col items-stretch justify-start rounded-xl overflow-hidden shadow-lg bg-white dark:bg-[#1a2e23] transition-transform duration-300 hover:scale-[1.02]">
+<div class="relative w-full aspect-[16/9] overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Rich spicy chicken curry with vegetables" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBeFDZv4Fqp0PvzsdvfY5jwYLbmFZ8n90CnukUM6Ch6n0-2JkF-kYhlFNmsUxXavP8_9G19Gcb2mFEsZTLtS_g9o8zeEo_TFtynKmKFbx6CyO5Yu1E7nZm6JX21p_-Kvzj0F2FUL27MN-Zv7lztPw3wJy_NhNqMZIlam2SRbjZbzM5O76X5rInfK8iJd8OXm4a3tmkrQT0SOkOfQEUF1zT7F7a1tZM0x4Fg2N31V1lluMG3pX57y_y6VbF7nGksp4mF0s097gLdtZs");'>
+</div>
+<div class="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[#111814] text-xs font-bold shadow-md">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>6個の材料が一致</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 p-4">
+<h3 class="text-[#111814] dark:text-white text-xl font-bold leading-tight tracking-tight">余り野菜のチキンカレー</h3>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span class="text-sm font-medium">25分</span>
+</div>
+<button class="flex items-center justify-center rounded-lg h-9 px-5 bg-primary text-[#111814] text-sm font-bold shadow-sm transition-all active:scale-95">
+                        レシピを見る
+                    </button>
+</div>
+</div>
+</div>
+<!-- Recipe Card 3 -->
+<div class="group relative flex flex-col items-stretch justify-start rounded-xl overflow-hidden shadow-lg bg-white dark:bg-[#1a2e23] transition-transform duration-300 hover:scale-[1.02]">
+<div class="relative w-full aspect-[16/9] overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Fresh salmon salad with greens and seeds" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBsYiBeXQwf_aRMFt1R1YiMPFSjHjO_LyoQuVeanq4eiB4wCHXTlVnkk_AlYC4tBCRHqd7DJa27c8NsFPN2-bYLoVYG8zMqMKAkLNp-s0MwmV3sf9DkCKG0Gci6cAbY9XViDO35yFfShGIJSUE82abdctNiCNGnk8IjWm34JRjJLPY_9QBtFlKQCGUq8g9XMaXihM4PPD5bQyKL0endO-22OpKj-4s8VWJ_8JmlOc3ucoYAw49qLNgm_VTcwFRJRDUxzeBNkxMvZGI");'>
+</div>
+<div class="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[#111814] text-xs font-bold shadow-md">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>3個の材料が一致</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 p-4">
+<h3 class="text-[#111814] dark:text-white text-xl font-bold leading-tight tracking-tight">サーモンのヘルシーサラダ</h3>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span class="text-sm font-medium">10分</span>
+</div>
+<button class="flex items-center justify-center rounded-lg h-9 px-5 bg-primary text-[#111814] text-sm font-bold shadow-sm transition-all active:scale-95">
+                        レシピを見る
+                    </button>
+</div>
+</div>
+</div>
+<!-- Bottom Spacer -->
+<div class="h-20"></div>
+</main>
+<!-- Floating Action Button for Refreshing AI -->
+<div class="fixed bottom-6 right-6 z-50">
+<button class="flex items-center justify-center size-14 rounded-full bg-primary text-[#111814] shadow-2xl transition-transform active:scale-90 hover:scale-105">
+<span class="material-symbols-outlined text-3xl font-bold">refresh</span>
+</button>
+</div>
+<!-- Navigation Bar (iOS Style) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-[#0a1610]/90 backdrop-blur-xl border-t border-black/5 dark:border-white/5 pb-6 pt-3 px-8 z-40">
+<div class="flex items-center justify-between max-w-md mx-auto">
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">kitchen</span>
+<span class="text-[10px] font-medium">冷蔵庫</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-1">restaurant</span>
+<span class="text-[10px] font-bold">レシピ</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-[10px] font-medium">買い物</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">マイページ</span>
+</div>
+</div>
+</nav>
+</body></html>

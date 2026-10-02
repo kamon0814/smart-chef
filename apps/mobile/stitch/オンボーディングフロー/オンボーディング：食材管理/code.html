@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- SmaChef Onboarding - Scan and Manage の画面デザインを確認するための静的プロトタイプ。 -->
+<html class="light" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmaChef Onboarding - Scan and Manage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#22c55e", // Vibrant green from the reference images
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        display: ["Noto Sans JP", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.25rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }.dot {
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            width: 1.5rem;
+            background-color: #22c55e;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<div class="h-12 w-full flex items-center justify-between px-8 pt-4">
+<span class="text-sm font-semibold">9:41</span>
+<div class="flex items-center space-x-1.5">
+<span class="material-icons-round text-lg">signal_cellular_alt</span>
+<span class="material-icons-round text-lg">wifi</span>
+<span class="material-icons-round text-lg">battery_full</span>
+</div>
+</div>
+<main class="flex-1 flex flex-col items-center justify-center px-8 text-center">
+<div class="relative w-full max-w-[280px] aspect-square mb-12 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/10 dark:bg-primary/5 rounded-full scale-110"></div>
+<div class="absolute inset-0 bg-primary/20 dark:bg-primary/10 rounded-full scale-90"></div>
+<div class="z-10 bg-white dark:bg-slate-800 p-8 rounded-[3rem] ios-shadow border border-slate-100 dark:border-slate-700">
+<div class="relative">
+<div class="flex flex-col items-center gap-4">
+<div class="relative">
+<span class="material-icons-round text-[100px] text-primary">kitchen</span>
+<div class="absolute -bottom-2 -right-2 bg-white dark:bg-slate-800 p-2 rounded-2xl shadow-lg">
+<span class="material-icons-round text-4xl text-primary">photo_camera</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4 mb-12">
+<h1 class="text-2xl font-bold leading-tight tracking-tight px-4">
+                冷蔵庫を撮るだけ！<br/>
+                食材をかしこく管理しましょう。
+            </h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed px-6">
+                スマホで写真を撮るだけでAIが食材を自動認識。<br/>
+                賞味期限の管理も、もう迷いません。
+            </p>
+</div>
+<div class="flex space-x-2 mb-10">
+<div class="dot active h-2 rounded-full"></div>
+<div class="dot w-2 h-2 bg-slate-200 dark:bg-slate-700 rounded-full"></div>
+<div class="dot w-2 h-2 bg-slate-200 dark:bg-slate-700 rounded-full"></div>
+</div>
+</main>
+<footer class="px-8 pb-16">
+<button class="w-full bg-primary hover:bg-green-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-primary/30 transition-all active:scale-95 flex items-center justify-center gap-2">
+            次へ
+            <span class="material-icons-round">arrow_forward</span>
+</button>
+<button class="w-full mt-4 text-slate-400 dark:text-slate-500 font-medium text-sm hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+            スキップ
+        </button>
+</footer>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full opacity-40"></div>
+
+</body></html>

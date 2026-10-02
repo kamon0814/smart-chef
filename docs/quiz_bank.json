@@ -1,0 +1,1216 @@
+{
+  "ja": [
+    {
+      "question": "卵料理で一般的な「半熟」の温度帯は？",
+      "options": [
+        "60〜65℃",
+        "70〜75℃",
+        "80〜85℃"
+      ],
+      "answerIndex": 0,
+      "explanation": "黄身がとろっとするのは約60〜65℃です。",
+      "answer": "60〜65℃"
+    },
+    {
+      "question": "ご飯をふっくら炊く基本のコツは？",
+      "options": [
+        "炊く前に30分浸水",
+        "強火でずっと炊く",
+        "水を多めに入れる"
+      ],
+      "answerIndex": 0,
+      "explanation": "浸水で芯残りを防げます。",
+      "answer": "炊く前に30分浸水"
+    },
+    {
+      "question": "肉を焼く前に常温に戻すメリットは？",
+      "options": [
+        "火の通りが均一",
+        "塩分が増える",
+        "焦げやすくなる"
+      ],
+      "answerIndex": 0,
+      "explanation": "中心まで均一に火が通ります。",
+      "answer": "火の通りが均一"
+    },
+    {
+      "question": "野菜炒めで水っぽくしないコツは？",
+      "options": [
+        "強火で短時間",
+        "最初からフタ",
+        "油を少なめ"
+      ],
+      "answerIndex": 0,
+      "explanation": "強火で一気に炒めると水分が飛びます。",
+      "answer": "強火で短時間"
+    },
+    {
+      "question": "味噌汁の味噌を入れるタイミングは？",
+      "options": [
+        "火を止める直前",
+        "最初に入れる",
+        "沸騰させる"
+      ],
+      "answerIndex": 0,
+      "explanation": "沸騰させると香りが飛びます。",
+      "answer": "火を止める直前"
+    },
+    {
+      "question": "パスタの茹で汁をソースに加える理由は？",
+      "options": [
+        "とろみがつく",
+        "辛くなる",
+        "色が濃くなる"
+      ],
+      "answerIndex": 0,
+      "explanation": "でんぷんでソースが乳化します。",
+      "answer": "とろみがつく"
+    },
+    {
+      "question": "魚の臭みを抑える基本は？",
+      "options": [
+        "塩を振って水分を出す",
+        "水に長く浸す",
+        "砂糖をかける"
+      ],
+      "answerIndex": 0,
+      "explanation": "塩で水分と臭みが抜けます。",
+      "answer": "塩を振って水分を出す"
+    },
+    {
+      "question": "煮物で味をしみ込ませるコツは？",
+      "options": [
+        "冷める過程で味が入る",
+        "ずっと強火",
+        "砂糖だけ先に入れる"
+      ],
+      "answerIndex": 0,
+      "explanation": "冷めるときに味がしみます。",
+      "answer": "冷める過程で味が入る"
+    },
+    {
+      "question": "揚げ物の衣をサクッとさせるには？",
+      "options": [
+        "冷水で衣を作る",
+        "混ぜすぎる",
+        "厚くつける"
+      ],
+      "answerIndex": 0,
+      "explanation": "グルテンを抑えて軽くなります。",
+      "answer": "冷水で衣を作る"
+    },
+    {
+      "question": "野菜の色を鮮やかに保つ茹で方は？",
+      "options": [
+        "沸騰した湯で短時間",
+        "水からゆっくり",
+        "フタをして長時間"
+      ],
+      "answerIndex": 0,
+      "explanation": "短時間で色止めができます。",
+      "answer": "沸騰した湯で短時間"
+    },
+    {
+      "question": "ご飯を冷凍するベストタイミングは？",
+      "options": [
+        "炊き立てすぐ",
+        "完全に冷めてから",
+        "翌日"
+      ],
+      "answerIndex": 0,
+      "explanation": "粗熱が取れたら早めに冷凍が◎。",
+      "answer": "炊き立てすぐ"
+    },
+    {
+      "question": "刺身の保存で大切なのは？",
+      "options": [
+        "低温と乾燥を防ぐ",
+        "常温で置く",
+        "水に浸す"
+      ],
+      "answerIndex": 0,
+      "explanation": "低温で水分を保つのが基本です。",
+      "answer": "低温と乾燥を防ぐ"
+    },
+    {
+      "question": "野菜スープの味を深くするコツは？",
+      "options": [
+        "炒めてから煮る",
+        "水だけで煮る",
+        "砂糖を足す"
+      ],
+      "answerIndex": 0,
+      "explanation": "炒めると香りと旨みが増します。",
+      "answer": "炒めてから煮る"
+    },
+    {
+      "question": "鶏むね肉をしっとりさせるコツは？",
+      "options": [
+        "低温で加熱",
+        "強火で一気に",
+        "長時間煮る"
+      ],
+      "answerIndex": 0,
+      "explanation": "低温調理で水分が保てます。",
+      "answer": "低温で加熱"
+    },
+    {
+      "question": "炒め物で香りを立たせたい時は？",
+      "options": [
+        "油に香味野菜を入れる",
+        "最後に水を入れる",
+        "弱火で長く"
+      ],
+      "answerIndex": 0,
+      "explanation": "油に香りを移すのが基本です。",
+      "answer": "油に香味野菜を入れる"
+    },
+    {
+      "question": "煮込みでアクを取るタイミングは？",
+      "options": [
+        "沸き始めに",
+        "最後にまとめて",
+        "取らない"
+      ],
+      "answerIndex": 0,
+      "explanation": "沸き始めが最も取りやすいです。",
+      "answer": "沸き始めに"
+    },
+    {
+      "question": "サラダの水切りで味が良くなる理由は？",
+      "options": [
+        "ドレッシングが絡む",
+        "塩味が増える",
+        "甘くなる"
+      ],
+      "answerIndex": 0,
+      "explanation": "水っぽさを防ぎます。",
+      "answer": "ドレッシングが絡む"
+    },
+    {
+      "question": "片栗粉でとろみを付けるコツは？",
+      "options": [
+        "一度火を止めてから",
+        "強火のまま",
+        "直接粉を入れる"
+      ],
+      "answerIndex": 0,
+      "explanation": "ダマを防げます。",
+      "answer": "一度火を止めてから"
+    },
+    {
+      "question": "フライパンで肉を焼く前にすべきことは？",
+      "options": [
+        "水分を拭く",
+        "水をかける",
+        "砂糖をまぶす"
+      ],
+      "answerIndex": 0,
+      "explanation": "水分を拭くと焼き色がつきます。",
+      "answer": "水分を拭く"
+    },
+    {
+      "question": "パスタがくっつく原因は？",
+      "options": [
+        "茹で上げ後の放置",
+        "油が多い",
+        "塩が多い"
+      ],
+      "answerIndex": 0,
+      "explanation": "すぐにソースへ絡めましょう。",
+      "answer": "茹で上げ後の放置"
+    },
+    {
+      "question": "生野菜をシャキッと戻すには？",
+      "options": [
+        "冷水に浸す",
+        "電子レンジ",
+        "常温放置"
+      ],
+      "answerIndex": 0,
+      "explanation": "冷水でパリッとします。",
+      "answer": "冷水に浸す"
+    },
+    {
+      "question": "だしを取る時、煮立たせない理由は？",
+      "options": [
+        "濁りや雑味が出る",
+        "塩分が増える",
+        "香りが強くなる"
+      ],
+      "answerIndex": 0,
+      "explanation": "澄んだだしにするためです。",
+      "answer": "濁りや雑味が出る"
+    },
+    {
+      "question": "唐揚げを二度揚げする目的は？",
+      "options": [
+        "外側をカリッと",
+        "中を生にする",
+        "油を増やす"
+      ],
+      "answerIndex": 0,
+      "explanation": "衣をカリッと仕上げます。",
+      "answer": "外側をカリッと"
+    },
+    {
+      "question": "炒飯がパラパラにならない原因は？",
+      "options": [
+        "冷ご飯を使わない",
+        "油が少ない",
+        "強火ではない"
+      ],
+      "answerIndex": 0,
+      "explanation": "冷ご飯が基本です。",
+      "answer": "冷ご飯を使わない"
+    },
+    {
+      "question": "味付けの順番で一般的なのは？",
+      "options": [
+        "砂糖→塩→酢→醤油→味噌",
+        "塩→砂糖→味噌",
+        "醤油→酢→砂糖"
+      ],
+      "answerIndex": 0,
+      "explanation": "さしすせそが基本です。",
+      "answer": "砂糖→塩→酢→醤油→味噌"
+    },
+    {
+      "question": "玉ねぎのみじん切りが辛い時は？",
+      "options": [
+        "水にさらす",
+        "冷凍する",
+        "油で洗う"
+      ],
+      "answerIndex": 0,
+      "explanation": "辛味成分を洗い流します。",
+      "answer": "水にさらす"
+    },
+    {
+      "question": "おにぎりのご飯がベタつく原因は？",
+      "options": [
+        "握りすぎ",
+        "塩が多い",
+        "海苔が厚い"
+      ],
+      "answerIndex": 0,
+      "explanation": "握りすぎはベタつきます。",
+      "answer": "握りすぎ"
+    },
+    {
+      "question": "スープの塩分を足し過ぎた時は？",
+      "options": [
+        "水で薄める",
+        "砂糖を入れる",
+        "火を止める"
+      ],
+      "answerIndex": 0,
+      "explanation": "少しずつ調整します。",
+      "answer": "水で薄める"
+    },
+    {
+      "question": "炒め物のシャキシャキ感を保つには？",
+      "options": [
+        "加熱時間を短く",
+        "フタをする",
+        "弱火で長く"
+      ],
+      "answerIndex": 0,
+      "explanation": "短時間で仕上げます。",
+      "answer": "加熱時間を短く"
+    },
+    {
+      "question": "天ぷらの油の適温目安は？",
+      "options": [
+        "170〜180℃",
+        "120〜130℃",
+        "200〜210℃"
+      ],
+      "answerIndex": 0,
+      "explanation": "衣がサクッと仕上がります。",
+      "answer": "170〜180℃"
+    },
+    {
+      "question": "豆腐を崩さず煮るコツは？",
+      "options": [
+        "一度湯通しする",
+        "強火で煮る",
+        "混ぜ続ける"
+      ],
+      "answerIndex": 0,
+      "explanation": "表面が締まります。",
+      "answer": "一度湯通しする"
+    },
+    {
+      "question": "煮物の味が薄い時は？",
+      "options": [
+        "煮詰める",
+        "水を足す",
+        "氷を入れる"
+      ],
+      "answerIndex": 0,
+      "explanation": "煮詰めて濃くします。",
+      "answer": "煮詰める"
+    },
+    {
+      "question": "魚を焼く前の下処理は？",
+      "options": [
+        "水分を拭く",
+        "水に浸す",
+        "砂糖をふる"
+      ],
+      "answerIndex": 0,
+      "explanation": "焼きムラを防ぎます。",
+      "answer": "水分を拭く"
+    },
+    {
+      "question": "野菜のアクが気になる時は？",
+      "options": [
+        "下茹でする",
+        "冷凍する",
+        "油で揚げる"
+      ],
+      "answerIndex": 0,
+      "explanation": "アク抜きになります。",
+      "answer": "下茹でする"
+    },
+    {
+      "question": "シチューのとろみが足りない時は？",
+      "options": [
+        "煮詰める",
+        "氷を入れる",
+        "水を足す"
+      ],
+      "answerIndex": 0,
+      "explanation": "水分を飛ばします。",
+      "answer": "煮詰める"
+    },
+    {
+      "question": "味見のタイミングで正しいのは？",
+      "options": [
+        "仕上げ直前に確認",
+        "最初だけ",
+        "加熱中ずっとしない"
+      ],
+      "answerIndex": 0,
+      "explanation": "仕上げで調整します。",
+      "answer": "仕上げ直前に確認"
+    },
+    {
+      "question": "茹で卵の殻がむきやすいのは？",
+      "options": [
+        "冷水に取る",
+        "温かいまま",
+        "放置"
+      ],
+      "answerIndex": 0,
+      "explanation": "冷水で殻がはがれやすいです。",
+      "answer": "冷水に取る"
+    },
+    {
+      "question": "野菜炒めの油はいつ入れる？",
+      "options": [
+        "フライパンを温めてから",
+        "冷たいまま",
+        "最後に"
+      ],
+      "answerIndex": 0,
+      "explanation": "温めてから入れます。",
+      "answer": "フライパンを温めてから"
+    },
+    {
+      "question": "焼き魚で皮がはがれる原因は？",
+      "options": [
+        "水分が多い",
+        "塩が多い",
+        "火が弱い"
+      ],
+      "answerIndex": 0,
+      "explanation": "水分を拭いて焼きます。",
+      "answer": "水分が多い"
+    },
+    {
+      "question": "サンドイッチがべちゃつくのを防ぐには？",
+      "options": [
+        "水分の多い具は挟まない",
+        "パンを蒸す",
+        "冷蔵庫で放置"
+      ],
+      "answerIndex": 0,
+      "explanation": "水分対策が重要です。",
+      "answer": "水分の多い具は挟まない"
+    },
+    {
+      "question": "煮込みの途中で塩を入れすぎると？",
+      "options": [
+        "濃くなりすぎる",
+        "甘くなる",
+        "酸っぱくなる"
+      ],
+      "answerIndex": 0,
+      "explanation": "後から調整が難しくなります。",
+      "answer": "濃くなりすぎる"
+    },
+    {
+      "question": "カレーのコクを出す簡単な方法は？",
+      "options": [
+        "飴色玉ねぎ",
+        "水だけ",
+        "砂糖だけ"
+      ],
+      "answerIndex": 0,
+      "explanation": "炒めた玉ねぎが効果的です。",
+      "answer": "飴色玉ねぎ"
+    },
+    {
+      "question": "卵焼きをふわっとさせるコツは？",
+      "options": [
+        "だしを入れる",
+        "強火のみ",
+        "水を入れない"
+      ],
+      "answerIndex": 0,
+      "explanation": "だしでふんわりします。",
+      "answer": "だしを入れる"
+    },
+    {
+      "question": "生姜焼きで肉が硬くなる原因は？",
+      "options": [
+        "焼きすぎ",
+        "水分が多い",
+        "砂糖が少ない"
+      ],
+      "answerIndex": 0,
+      "explanation": "焼きすぎに注意します。",
+      "answer": "焼きすぎ"
+    },
+    {
+      "question": "味付けが薄い時の調整は？",
+      "options": [
+        "少しずつ足す",
+        "一気に足す",
+        "足さない"
+      ],
+      "answerIndex": 0,
+      "explanation": "少しずつが基本です。",
+      "answer": "少しずつ足す"
+    },
+    {
+      "question": "パスタのアルデンテはどんな状態？",
+      "options": [
+        "中心に少し芯が残る",
+        "完全に柔らかい",
+        "硬すぎる"
+      ],
+      "answerIndex": 0,
+      "explanation": "中心に少し芯が残る状態です。",
+      "answer": "中心に少し芯が残る"
+    },
+    {
+      "question": "煮物の味を安定させるには？",
+      "options": [
+        "計量する",
+        "目分量だけ",
+        "運任せ"
+      ],
+      "answerIndex": 0,
+      "explanation": "計量が安定します。",
+      "answer": "計量する"
+    },
+    {
+      "question": "パン粉をサクサクにするには？",
+      "options": [
+        "油を十分に温める",
+        "低温で揚げる",
+        "長時間揚げる"
+      ],
+      "answerIndex": 0,
+      "explanation": "適温が大切です。",
+      "answer": "油を十分に温める"
+    },
+    {
+      "question": "にんにくの焦げを防ぐには？",
+      "options": [
+        "弱火でゆっくり",
+        "強火で一気に",
+        "水を足す"
+      ],
+      "answerIndex": 0,
+      "explanation": "焦げやすいので弱火が基本。",
+      "answer": "弱火でゆっくり"
+    },
+    {
+      "question": "スープの油が多い時は？",
+      "options": [
+        "キッチンペーパーで取る",
+        "かき混ぜる",
+        "火を止めない"
+      ],
+      "answerIndex": 0,
+      "explanation": "表面の油を取ります。",
+      "answer": "キッチンペーパーで取る"
+    },
+    {
+      "question": "煮込みハンバーグを割れにくくするには？",
+      "options": [
+        "空気を抜いて成形",
+        "練らない",
+        "水分を多く"
+      ],
+      "answerIndex": 0,
+      "explanation": "空気抜きがポイントです。",
+      "answer": "空気を抜いて成形"
+    },
+    {
+      "question": "野菜の切り方で火の通りが変わる理由は？",
+      "options": [
+        "表面積が変わる",
+        "色が変わる",
+        "味が消える"
+      ],
+      "answerIndex": 0,
+      "explanation": "表面積が大きいほど早く火が通ります。",
+      "answer": "表面積が変わる"
+    },
+    {
+      "question": "料理の「乳化」とは？",
+      "options": [
+        "油と水が混ざる",
+        "塩が溶ける",
+        "砂糖が焦げる"
+      ],
+      "answerIndex": 0,
+      "explanation": "ソースがなめらかになります。",
+      "answer": "油と水が混ざる"
+    },
+    {
+      "question": "焼き鳥の塩を振るタイミングは？",
+      "options": [
+        "焼く直前",
+        "焼き終わり後",
+        "最初から多め"
+      ],
+      "answerIndex": 0,
+      "explanation": "焼く直前が基本です。",
+      "answer": "焼く直前"
+    },
+    {
+      "question": "トマトの酸味を和らげるには？",
+      "options": [
+        "砂糖を少量",
+        "酢を足す",
+        "水を足す"
+      ],
+      "answerIndex": 0,
+      "explanation": "少量の砂糖でまろやかに。",
+      "answer": "砂糖を少量"
+    }
+  ],
+  "en": [
+    {
+      "question": "For soft‑boiled eggs, what temperature range is typical?",
+      "options": [
+        "60–65°C",
+        "70–75°C",
+        "80–85°C"
+      ],
+      "answerIndex": 0,
+      "explanation": "The yolk turns runny around 60–65°C.",
+      "answer": "60–65°C"
+    },
+    {
+      "question": "Best basic tip for fluffy rice?",
+      "options": [
+        "Soak for 30 minutes",
+        "Cook on high the whole time",
+        "Add extra water"
+      ],
+      "answerIndex": 0,
+      "explanation": "Soaking prevents undercooked centers.",
+      "answer": "Soak for 30 minutes"
+    },
+    {
+      "question": "Why bring meat to room temp before searing?",
+      "options": [
+        "More even cooking",
+        "More saltiness",
+        "Easier burning"
+      ],
+      "answerIndex": 0,
+      "explanation": "It helps the center cook evenly.",
+      "answer": "More even cooking"
+    },
+    {
+      "question": "How to keep stir‑fried veggies from getting watery?",
+      "options": [
+        "High heat, quick cook",
+        "Cover with a lid",
+        "Use very little oil"
+      ],
+      "answerIndex": 0,
+      "explanation": "High heat drives off moisture quickly.",
+      "answer": "High heat, quick cook"
+    },
+    {
+      "question": "When should you add miso to miso soup?",
+      "options": [
+        "Right before turning off heat",
+        "At the beginning",
+        "Boil it hard"
+      ],
+      "answerIndex": 0,
+      "explanation": "Boiling reduces aroma and flavor.",
+      "answer": "Right before turning off heat"
+    },
+    {
+      "question": "Why add pasta water to sauce?",
+      "options": [
+        "It thickens and emulsifies",
+        "It makes it spicy",
+        "It darkens color"
+      ],
+      "answerIndex": 0,
+      "explanation": "Starch helps the sauce emulsify.",
+      "answer": "It thickens and emulsifies"
+    },
+    {
+      "question": "Basic way to reduce fishy odor?",
+      "options": [
+        "Salt and drain moisture",
+        "Soak long in water",
+        "Coat with sugar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Salting draws out odor‑causing moisture.",
+      "answer": "Salt and drain moisture"
+    },
+    {
+      "question": "How do you get flavors to soak into simmered dishes?",
+      "options": [
+        "As it cools, flavor moves in",
+        "Keep high heat",
+        "Add only sugar first"
+      ],
+      "answerIndex": 0,
+      "explanation": "Flavor penetrates as it cools.",
+      "answer": "As it cools, flavor moves in"
+    },
+    {
+      "question": "How to keep fried batter crisp?",
+      "options": [
+        "Use cold water batter",
+        "Overmix the batter",
+        "Make it very thick"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cold batter reduces gluten formation.",
+      "answer": "Use cold water batter"
+    },
+    {
+      "question": "Best way to keep veggies bright when boiling?",
+      "options": [
+        "Boil briefly in rolling water",
+        "Start in cold water",
+        "Cover and boil long"
+      ],
+      "answerIndex": 0,
+      "explanation": "Short boil preserves color.",
+      "answer": "Boil briefly in rolling water"
+    },
+    {
+      "question": "Best timing to freeze cooked rice?",
+      "options": [
+        "Right after cooking",
+        "After fully cooling",
+        "The next day"
+      ],
+      "answerIndex": 0,
+      "explanation": "Freeze while still warm (after steam settles).",
+      "answer": "Right after cooking"
+    },
+    {
+      "question": "Key point for storing sashimi?",
+      "options": [
+        "Keep cold and prevent drying",
+        "Leave at room temp",
+        "Soak in water"
+      ],
+      "answerIndex": 0,
+      "explanation": "Low temperature and moisture control are crucial.",
+      "answer": "Keep cold and prevent drying"
+    },
+    {
+      "question": "How to deepen flavor in vegetable soup?",
+      "options": [
+        "Saute before simmering",
+        "Boil in plain water",
+        "Add sugar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Saute builds aroma and depth.",
+      "answer": "Saute before simmering"
+    },
+    {
+      "question": "Best tip for juicy chicken breast?",
+      "options": [
+        "Cook gently at low temp",
+        "High heat fast",
+        "Boil long"
+      ],
+      "answerIndex": 0,
+      "explanation": "Low temp keeps moisture.",
+      "answer": "Cook gently at low temp"
+    },
+    {
+      "question": "How to boost aroma in stir-fries?",
+      "options": [
+        "Infuse oil with aromatics",
+        "Add water at the end",
+        "Low heat long"
+      ],
+      "answerIndex": 0,
+      "explanation": "Bloom aromatics in oil first.",
+      "answer": "Infuse oil with aromatics"
+    },
+    {
+      "question": "When to skim scum in simmering?",
+      "options": [
+        "As it starts to boil",
+        "At the very end",
+        "Never"
+      ],
+      "answerIndex": 0,
+      "explanation": "Early skimming keeps broth clear.",
+      "answer": "As it starts to boil"
+    },
+    {
+      "question": "Why spin-dry salad greens?",
+      "options": [
+        "Dressing coats better",
+        "More saltiness",
+        "Sweeter taste"
+      ],
+      "answerIndex": 0,
+      "explanation": "Less water = better coating.",
+      "answer": "Dressing coats better"
+    },
+    {
+      "question": "Best way to thicken with starch?",
+      "options": [
+        "Turn off heat first",
+        "High heat the whole time",
+        "Add dry powder directly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Prevents lumps.",
+      "answer": "Turn off heat first"
+    },
+    {
+      "question": "Before searing meat, you should…",
+      "options": [
+        "Pat dry",
+        "Rinse with water",
+        "Coat with sugar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dry surface browns better.",
+      "answer": "Pat dry"
+    },
+    {
+      "question": "Why does pasta stick together?",
+      "options": [
+        "Letting it sit after draining",
+        "Too much oil",
+        "Too much salt"
+      ],
+      "answerIndex": 0,
+      "explanation": "Toss immediately with sauce.",
+      "answer": "Letting it sit after draining"
+    },
+    {
+      "question": "How to revive limp salad greens?",
+      "options": [
+        "Soak in cold water",
+        "Microwave",
+        "Leave at room temp"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cold water crisps them.",
+      "answer": "Soak in cold water"
+    },
+    {
+      "question": "Why avoid boiling dashi hard?",
+      "options": [
+        "It gets cloudy and bitter",
+        "It becomes salty",
+        "It gets sweeter"
+      ],
+      "answerIndex": 0,
+      "explanation": "Gentle heat keeps it clear.",
+      "answer": "It gets cloudy and bitter"
+    },
+    {
+      "question": "Why double-fry karaage?",
+      "options": [
+        "Crisper exterior",
+        "Undercooked center",
+        "More oil absorption"
+      ],
+      "answerIndex": 0,
+      "explanation": "Second fry crisps the skin.",
+      "answer": "Crisper exterior"
+    },
+    {
+      "question": "Why is fried rice clumpy?",
+      "options": [
+        "Using fresh hot rice",
+        "Too much oil",
+        "Too much salt"
+      ],
+      "answerIndex": 0,
+      "explanation": "Use chilled rice for separation.",
+      "answer": "Using fresh hot rice"
+    },
+    {
+      "question": "Proper order of seasonings (JP cooking)?",
+      "options": [
+        "Sugar → salt → vinegar → soy → miso",
+        "Salt → sugar → miso",
+        "Soy → vinegar → sugar"
+      ],
+      "answerIndex": 0,
+      "explanation": "The classic order is ‘sa-shi-su-se-so’.",
+      "answer": "Sugar → salt → vinegar → soy → miso"
+    },
+    {
+      "question": "How to reduce onion bite for salads?",
+      "options": [
+        "Soak in water",
+        "Freeze it",
+        "Rinse with oil"
+      ],
+      "answerIndex": 0,
+      "explanation": "Soaking removes harshness.",
+      "answer": "Soak in water"
+    },
+    {
+      "question": "Why is onigiri rice sticky?",
+      "options": [
+        "Over-pressing",
+        "Too much salt",
+        "Thick seaweed"
+      ],
+      "answerIndex": 0,
+      "explanation": "Over-pressing makes it gummy.",
+      "answer": "Over-pressing"
+    },
+    {
+      "question": "If soup is too salty…",
+      "options": [
+        "Dilute with water/stock",
+        "Add sugar only",
+        "Keep boiling"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dilute and re-balance.",
+      "answer": "Dilute with water/stock"
+    },
+    {
+      "question": "How to keep veggies crisp in stir-fry?",
+      "options": [
+        "Short cooking time",
+        "Cover with lid",
+        "Low heat long"
+      ],
+      "answerIndex": 0,
+      "explanation": "Quick cooking keeps crunch.",
+      "answer": "Short cooking time"
+    },
+    {
+      "question": "Ideal temp for tempura oil?",
+      "options": [
+        "170–180°C",
+        "120–130°C",
+        "200–210°C"
+      ],
+      "answerIndex": 0,
+      "explanation": "Crisp at 170–180°C.",
+      "answer": "170–180°C"
+    },
+    {
+      "question": "How to keep tofu from breaking when simmering?",
+      "options": [
+        "Blanch first",
+        "Boil hard",
+        "Stir constantly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Blanching firms the surface.",
+      "answer": "Blanch first"
+    },
+    {
+      "question": "If nimono tastes weak…",
+      "options": [
+        "Reduce the liquid",
+        "Add water",
+        "Add ice"
+      ],
+      "answerIndex": 0,
+      "explanation": "Reducing intensifies flavor.",
+      "answer": "Reduce the liquid"
+    },
+    {
+      "question": "Before grilling fish, you should…",
+      "options": [
+        "Pat dry",
+        "Soak in water",
+        "Coat with sugar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dry skin browns better.",
+      "answer": "Pat dry"
+    },
+    {
+      "question": "How to reduce vegetable bitterness?",
+      "options": [
+        "Blanch briefly",
+        "Freeze first",
+        "Deep-fry only"
+      ],
+      "answerIndex": 0,
+      "explanation": "Blanching helps remove bitterness.",
+      "answer": "Blanch briefly"
+    },
+    {
+      "question": "If stew is not thick enough…",
+      "options": [
+        "Reduce it",
+        "Add ice",
+        "Add water"
+      ],
+      "answerIndex": 0,
+      "explanation": "Less liquid = thicker.",
+      "answer": "Reduce it"
+    },
+    {
+      "question": "Best time to adjust seasoning?",
+      "options": [
+        "Near the end",
+        "Only at the start",
+        "Never adjust"
+      ],
+      "answerIndex": 0,
+      "explanation": "Final adjustment is key.",
+      "answer": "Near the end"
+    },
+    {
+      "question": "How to peel boiled eggs easily?",
+      "options": [
+        "Shock in cold water",
+        "Peel while hot",
+        "Leave to cool slowly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cold shock loosens the shell.",
+      "answer": "Shock in cold water"
+    },
+    {
+      "question": "When to add oil for stir-fry?",
+      "options": [
+        "After pan is hot",
+        "Before heating",
+        "At the very end"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hot pan prevents sticking.",
+      "answer": "After pan is hot"
+    },
+    {
+      "question": "Why does grilled fish skin stick?",
+      "options": [
+        "Surface is wet",
+        "Too much salt",
+        "Weak heat"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dry the surface first.",
+      "answer": "Surface is wet"
+    },
+    {
+      "question": "How to prevent soggy sandwiches?",
+      "options": [
+        "Avoid wet fillings",
+        "Steam the bread",
+        "Chill overnight"
+      ],
+      "answerIndex": 0,
+      "explanation": "Moisture control helps.",
+      "answer": "Avoid wet fillings"
+    },
+    {
+      "question": "Adding salt too early in stew causes…",
+      "options": [
+        "Over‑salting",
+        "Sweetness",
+        "Sourness"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hard to adjust later.",
+      "answer": "Over‑salting"
+    },
+    {
+      "question": "Easy way to add richness to curry?",
+      "options": [
+        "Deeply sauteed onions",
+        "Water only",
+        "Sugar only"
+      ],
+      "answerIndex": 0,
+      "explanation": "Caramelized onions add depth.",
+      "answer": "Deeply sauteed onions"
+    },
+    {
+      "question": "How to make tamagoyaki fluffy?",
+      "options": [
+        "Add dashi",
+        "Use only high heat",
+        "Add no liquid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dashi makes it tender.",
+      "answer": "Add dashi"
+    },
+    {
+      "question": "Why is ginger pork tough?",
+      "options": [
+        "Overcooked",
+        "Too much water",
+        "Too little sugar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Overcooking dries it out.",
+      "answer": "Overcooked"
+    },
+    {
+      "question": "If seasoning is weak…",
+      "options": [
+        "Adjust little by little",
+        "Add a lot at once",
+        "Don’t adjust"
+      ],
+      "answerIndex": 0,
+      "explanation": "Small adjustments are safer.",
+      "answer": "Adjust little by little"
+    },
+    {
+      "question": "Al dente pasta means…",
+      "options": [
+        "Slight bite in the center",
+        "Completely soft",
+        "Hard uncooked"
+      ],
+      "answerIndex": 0,
+      "explanation": "A slight core remains.",
+      "answer": "Slight bite in the center"
+    },
+    {
+      "question": "How to stabilize nimono flavor?",
+      "options": [
+        "Measure seasonings",
+        "Only eyeball",
+        "Guess randomly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Measuring keeps consistency.",
+      "answer": "Measure seasonings"
+    },
+    {
+      "question": "How to keep breadcrumbs crisp?",
+      "options": [
+        "Heat oil properly",
+        "Fry at low temp",
+        "Fry too long"
+      ],
+      "answerIndex": 0,
+      "explanation": "Proper temp prevents sogginess.",
+      "answer": "Heat oil properly"
+    },
+    {
+      "question": "How to prevent garlic from burning?",
+      "options": [
+        "Low heat and patience",
+        "High heat quickly",
+        "Add water"
+      ],
+      "answerIndex": 0,
+      "explanation": "Garlic burns fast on high heat.",
+      "answer": "Low heat and patience"
+    },
+    {
+      "question": "If soup has too much oil…",
+      "options": [
+        "Skim with paper",
+        "Stir harder",
+        "Keep boiling"
+      ],
+      "answerIndex": 0,
+      "explanation": "Skimming removes surface oil.",
+      "answer": "Skim with paper"
+    },
+    {
+      "question": "How to keep hamburgers from cracking?",
+      "options": [
+        "Press out air pockets",
+        "Do not mix at all",
+        "Add extra water"
+      ],
+      "answerIndex": 0,
+      "explanation": "Remove air for cohesion.",
+      "answer": "Press out air pockets"
+    },
+    {
+      "question": "Why does cutting size matter for cooking?",
+      "options": [
+        "Surface area affects heat",
+        "Changes color only",
+        "Removes flavor"
+      ],
+      "answerIndex": 0,
+      "explanation": "More surface = faster cooking.",
+      "answer": "Surface area affects heat"
+    },
+    {
+      "question": "What is “emulsification” in cooking?",
+      "options": [
+        "Oil and water combine",
+        "Salt dissolves",
+        "Sugar burns"
+      ],
+      "answerIndex": 0,
+      "explanation": "It makes sauces smooth.",
+      "answer": "Oil and water combine"
+    },
+    {
+      "question": "When to salt yakitori?",
+      "options": [
+        "Right before grilling",
+        "After grilling",
+        "Heavy at the start"
+      ],
+      "answerIndex": 0,
+      "explanation": "Best right before grilling.",
+      "answer": "Right before grilling"
+    },
+    {
+      "question": "How to mellow tomato acidity?",
+      "options": [
+        "Add a pinch of sugar",
+        "Add vinegar",
+        "Add water only"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sugar balances acidity.",
+      "answer": "Add a pinch of sugar"
+    }
+  ]
+}

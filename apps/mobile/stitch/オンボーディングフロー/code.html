@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- オンボーディング：完了（実写版） - スマシェフ の画面デザインを確認するための静的プロトタイプ。 -->
+<html class="light" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>オンボーディング：完了（実写版） - スマシェフ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary: #22C55E;
+            --background-light: #F8FAFC;
+            --background-dark: #0F172A;
+        }
+        body {
+            font-family: 'Noto+Sans+JP', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 2px 10px -2px rgba(0, 0, 0, 0.04);
+        }
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: #E2E8F0;
+        }
+        .progress-dot.active {
+            width: 24px;
+            background-color: var(--primary);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-hidden">
+<div class="h-12 w-full"></div>
+<main class="flex-1 flex flex-col items-center justify-center px-8 pb-12">
+<div class="w-full flex justify-center gap-2 mb-10">
+<div class="progress-dot dark:bg-slate-700"></div>
+<div class="progress-dot dark:bg-slate-700"></div>
+<div class="progress-dot active"></div>
+</div>
+<div class="relative w-full max-w-sm aspect-[4/5] bg-white dark:bg-slate-800 rounded-[2.5rem] ios-shadow mb-10 overflow-hidden">
+<img alt="Delicious completed meal on a dining table" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqEVtfTh6XIjyd9-qzaxWeq1l7jC9Ud5EIm7n6o8S11wT1L750omJq-7OcwxKVViLAqF9bi6uf4jW7ReQ-CDdUvO42t7tIPJLeikIhi77Ko__2fdgm-C2A3cr3DRPIFc_wXjupFoh-klKr6Bq8w5TTz0NFfU6P0I7g1M2Lt5EKRcs_o03K5XMNkdhOBvigBoBblMVUeOkrf9FlkyYg9GtfQkpA4-Oqos9ikxjvzDpJHwa56AuB-yj_UdipPTNnLXkgdCOmzqeokj0"/>
+<div class="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl flex items-center gap-2 shadow-lg">
+<span class="material-icons-round text-emerald-500 text-sm">check_circle</span>
+<span class="text-xs font-bold text-slate-800">100% USE UP</span>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+</div>
+<div class="text-center space-y-4">
+<h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                食材を無駄にしない。
+            </h1>
+<p class="text-slate-500 dark:text-slate-400 font-medium text-lg leading-relaxed px-4">
+                エコで美味しい毎日を。<br/>
+                あなたの冷蔵庫から未来を変える。
+            </p>
+</div>
+</main>
+<footer class="p-8 space-y-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800">
+<button class="w-full bg-[var(--primary)] hover:bg-emerald-600 active:scale-95 transition-all text-white font-bold py-5 rounded-2xl text-lg shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2">
+            はじめる
+            <span class="material-icons-round text-xl">arrow_forward</span>
+</button>
+<p class="text-center text-xs text-slate-400 dark:text-slate-500">
+            続行することで、利用規約とプライバシーポリシーに<br/>同意したものとみなされます。
+        </p>
+</footer>
+<div class="h-8 flex justify-center items-center pb-2 bg-white/80 dark:bg-slate-900/80">
+<div class="w-32 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full"></div>
+</div>
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-[20%] -left-[10%] w-[60%] h-[40%] bg-emerald-100/30 dark:bg-emerald-900/10 blur-[100px] rounded-full"></div>
+<div class="absolute top-[40%] -right-[10%] w-[50%] h-[50%] bg-green-100/30 dark:bg-green-900/10 blur-[100px] rounded-full"></div>
+</div>
+
+</body></html>

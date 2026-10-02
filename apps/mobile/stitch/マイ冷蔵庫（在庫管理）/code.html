@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!-- マイ冷蔵庫 - 在庫管理 の画面デザインを確認するための静的プロトタイプ。 -->
+
+<html class="light" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>マイ冷蔵庫 - 在庫管理</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee7c",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102218",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-slate-100 pb-24">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between">
+<div class="text-primary flex size-10 shrink-0 items-center justify-center bg-primary/10 rounded-full">
+<span class="material-symbols-outlined">kitchen</span>
+</div>
+<h1 class="text-[#111814] dark:text-white text-xl font-bold leading-tight tracking-tight flex-1 ml-3 font-display">マイ冷蔵庫</h1>
+<div class="flex gap-2">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="px-4 overflow-x-auto">
+<div class="flex gap-6 whitespace-nowrap">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-primary text-slate-900 dark:text-white pb-3 pt-2" href="#">
+<p class="text-sm font-bold font-display">すべて</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-bold font-display">野菜</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-bold font-display">肉・魚</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-bold font-display">乳製品</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-bold font-display">調味料</p>
+</a>
+</div>
+</div>
+</header>
+<main class="p-4 space-y-6">
+<!-- Urgent Section -->
+<section>
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-sm font-bold uppercase tracking-wider text-red-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">priority_high</span>
+                    期限間近
+                </h3>
+<span class="text-xs font-medium text-slate-400">2アイテム</span>
+</div>
+<div class="space-y-3">
+<!-- Urgent Item 1 -->
+<div class="flex items-center gap-4 bg-red-50 dark:bg-red-950/20 p-3 rounded-xl border border-red-100 dark:border-red-900/30 justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14 border border-white dark:border-slate-700 shadow-sm" data-alt="Raw beef slices in a pack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBJXD9bMZB-ghoicyghciHp82x1Fjz91rxoXY7fACcoUbPp4z53sC4hAFIRWCWE7HBZ09H9DqdVImdLCjHPXnlxHuP9n4GL097Blye2yzrOG575zznCCG2siguoTs1ifBtH3qQRL3DudOfL5iFzjUp4Gqahw833dJZRY5v9mgconDVV0lb9IiL5IM55uXKmlzHplCfccA9WT9aiyvPhZ2Yz91OScpF7QUlWc8TvnEUDNJe8NcTkar8kYO7xG4dM9A6lCTXReiy8g5E");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-none mb-1">和牛肩ロース</p>
+<p class="text-red-600 dark:text-red-400 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">schedule</span>
+                                今日まで
+                            </p>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="text-slate-900 dark:text-white text-sm font-bold font-display">250g</span>
+<div class="w-16 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<div class="h-full bg-red-500" style="width: 95%;"></div>
+</div>
+</div>
+</div>
+<!-- Urgent Item 2 -->
+<div class="flex items-center gap-4 bg-red-50 dark:bg-red-950/20 p-3 rounded-xl border border-red-100 dark:border-red-900/30 justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14 border border-white dark:border-slate-700 shadow-sm" data-alt="Fresh spinach leaves" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAo1aS5k9qbFwPVZScT41mOSFbLQrec60h2T_JFmUx0c3AWjXJC-ivE_OqdQtnj1nx7KoV7lT3QHB30Lt6ZuKSFHtlyRN1VzGvV9LqxflGrRYw7U0PAyMTBOskhuLZTJ1BPGiCmONYfViIE-kx-kpocKzNYh6itfw-x-H3_titqMs1yzH5vVMBxzofB6eKZNE9qL4EQh5MvWkGQNavdrgtPoYlZOLt23kLXw-Ji3TaZxGZMZj_xH1dLX5Ipqj-nX3i1jiXgNKVbv_4");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-none mb-1">ほうれん草</p>
+<p class="text-red-600 dark:text-red-400 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">schedule</span>
+                                残り1日
+                            </p>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="text-slate-900 dark:text-white text-sm font-bold font-display">1袋</span>
+<div class="w-16 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<div class="h-full bg-red-500" style="width: 85%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Regular Section -->
+<section>
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">ストック</h3>
+<span class="text-xs font-medium text-slate-400">すべて見る</span>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Stock Item 1 -->
+<div class="flex items-center gap-4 px-4 min-h-[72px] py-3 justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-12" data-alt="A carton of white eggs" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByUYow6RmaEBY8pthMyKOgBec0XAU8pTcklpEkEsCovKF7eEFGIp_IT1nUUBsxTD5lGNDyyMyIl5ZJLKmXd6VsiRPKIaIqVyctgaGtL4-OJtyBr4HQfDcxUAxgO7zaUMjKOnYcTp44pZHVBUkyMBQ2pVZ8_3vIsnNdjNNuTvhC8M8tYoW66cVUrq7viq3jf_K5V0XlEbB9v2glA9PusqoPIQkKDHMj6XdGD0ntrd5oms6f8WqANivu8cckJ355zQId4I9DqyOclbs");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal line-clamp-1">卵 (Lサイズ)</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">残り 8日</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-4">
+<div class="flex flex-col items-end gap-1.5">
+<p class="text-slate-900 dark:text-white text-sm font-medium font-display">6/10</p>
+<div class="w-20 h-1 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+<div class="h-full bg-primary" style="width: 60%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+</div>
+<!-- Stock Item 2 -->
+<div class="flex items-center gap-4 px-4 min-h-[72px] py-3 justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-12" data-alt="A bottle of fresh milk" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCAJKdAM8u8MfA-G4zlkIvcfa2mXxYR5MA6vvunhsVGkvDMnORBKhgi6gnXRKfH6oLwREwSdeXZtPza4gGi0Y0EWmNs0PQojvP-KQPklXyItoo4rBcTZQpWC4JlSuyRTzafy5nic3lQllhQTkOHqvteuAaO8bkKBvWKw3wXHJs32gZTwgTbZWF9rzuQSPIpY8L9Fim2BdFi8z51x4tkf1R0Op4tYJ6mGxRj6r0Q3c0lh20d5nreMBtnj10gVPG4dx0tCSMUDVgQ_6s");'></div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-1">
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal line-clamp-1">低脂肪牛乳</p>
+<span class="material-symbols-outlined text-primary text-[14px] fill-1">auto_awesome</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">残り 4日</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-4">
+<div class="flex flex-col items-end gap-1.5">
+<p class="text-slate-900 dark:text-white text-sm font-medium font-display">80%</p>
+<div class="w-20 h-1 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+<div class="h-full bg-yellow-400" style="width: 80%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+</div>
+<!-- Stock Item 3 -->
+<div class="flex items-center gap-4 px-4 min-h-[72px] py-3 justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-12" data-alt="Orange carrots on white background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANZR9xdCid_yVT3jwfMYgrGAiyDyt90Om0H-Lg9GbokFytCgR80k4H0PyzENliHq8E2E0N54hL5DDQmG2EqO5eGNUxRh4KysVgSiQZ1wK0fpWtBNcV3PIVzo7Dvipl-3qa7asHWgmSSX_XMtaglctFhro4ZXQfX_62qf7vKMRdK9P_5Ok_osW8cpv1Jfh-fDCKqChmJz3Jl44NTUCF0aCNihyl35gRZXe7Z0D0BIUCt7c_q-mwMATbgqsyDd-hcE89P8Jv94BGbI0");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal line-clamp-1">にんじん</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">残り 12日</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-4">
+<div class="flex flex-col items-end gap-1.5">
+<p class="text-slate-900 dark:text-white text-sm font-medium font-display">3本</p>
+<div class="w-20 h-1 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+<div class="h-full bg-primary" style="width: 30%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Suggestion Prompt -->
+<div class="bg-gradient-to-br from-primary/20 to-primary/5 dark:from-primary/10 dark:to-transparent border border-primary/20 p-4 rounded-2xl">
+<div class="flex items-start gap-4">
+<div class="bg-primary size-10 rounded-xl flex items-center justify-center text-background-dark shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1">AI レシピ提案</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        期限の近い「牛肉」と「ほうれん草」を使って、今夜は「牛しぐれ煮」はいかがですか？
+                    </p>
+<button class="mt-3 text-xs font-bold text-slate-900 dark:text-primary underline underline-offset-4">レシピを見る</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-24 size-14 bg-primary text-slate-900 rounded-full shadow-xl shadow-primary/40 flex items-center justify-center z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-2 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">kitchen</span>
+<span class="text-[10px] font-bold">冷蔵庫</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[10px] font-bold">レシピ</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-[10px] font-bold">買い物</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">マイページ</span>
+</a>
+</nav>
+</body></html>

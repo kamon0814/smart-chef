@@ -1,0 +1,247 @@
+// API の PostgreSQL スキーマ。モデル名と @@map の対応は既存テーブル名との互換性を保つ。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// ユーザー管理
+// ============================================
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  avatar    String?
+  emailVerified Boolean @default(true)
+  emailVerifiedAt DateTime?
+  emailVerificationToken String? @unique
+  emailVerificationExpiresAt DateTime?
+  
+  // OAuth連携用
+  googleId  String?  @unique
+  appleId   String?  @unique
+  
+  // 設定（SQLite用：JSON文字列として保存）
+  preferences String?
+  
+  // リレーション
+  fridgeItems     FridgeItem[]
+  shoppingItems   ShoppingItem[]
+  favoriteRecipes FavoriteRecipe[]
+  scanHistory     ScanHistory[]
+  entitlements    UserEntitlement[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("users")
+}
+
+// ============================================
+// 冷蔵庫管理
+// ============================================
+
+model FridgeItem {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  name       String
+  category   String
+  quantity   String
+  unit       String?
+  image      String?
+  
+  // 賞味期限管理（未設定可）
+  purchaseDate DateTime?
+  expiryDate   DateTime?
+  freshness    Int      @default(100) // 0-100
+  
+  // AI推奨
+  aiRecommended Boolean @default(false)
+  
+  // メタデータ
+  notes      String?
+  
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  @@map("fridge_items")
+  @@index([userId, category])
+}
+
+// ============================================
+// レシピ管理
+// ============================================
+
+model Recipe {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  image       String?
+  
+  // 基本情報
+  time        Int      // 調理時間（分）
+  servings    Int      @default(2)
+  difficulty  String   @default("普通") // 簡単, 普通, 難しい
+  
+  // 材料・手順（SQLite用：JSON文字列として保存）
+  ingredients String     // RecipeIngredient[]
+  steps       String     // RecipeStep[]
+  tips        String?    // string[]
+  
+  // 栄養情報（SQLite用：JSON文字列として保存）
+  nutrition   String?    // NutritionInfo
+  
+  // カテゴリ・タグ（SQLite用：カンマ区切り文字列）
+  category    String
+  tags        String  // カンマ区切り: "tag1,tag2,tag3"
+  
+  // AI生成フラグ
+  aiGenerated Boolean  @default(false)
+  
+  // 統計
+  viewCount   Int      @default(0)
+  
+  // リレーション
+  favorites   FavoriteRecipe[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("recipes")
+  @@index([category])
+  @@index([difficulty])
+}
+
+model FavoriteRecipe {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipeId  String
+  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+  
+  @@unique([userId, recipeId])
+  @@map("favorite_recipes")
+}
+
+// ============================================
+// お買い物リスト
+// ============================================
+
+model ShoppingItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  name      String
+  quantity  String
+  category  String
+  checked   Boolean  @default(false)
+  
+  // AI推奨
+  aiRecommended Boolean @default(false)
+  priority      Int     @default(0) // 0: 通常, 1: 高, 2: 緊急
+  
+  // メタデータ
+  price     Float?
+  notes     String?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("shopping_items")
+  @@index([userId, checked])
+  @@index([userId, category])
+}
+
+// ============================================
+// AIスキャン履歴
+// ============================================
+
+model ScanHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  imageUrl  String
+  result    String   // ScanResult型（SQLite用：JSON文字列）
+  success   Boolean
+  
+  createdAt DateTime @default(now())
+  
+  @@map("scan_history")
+  @@index([userId, createdAt])
+}
+
+// ============================================
+// リフレッシュトークン（JWT用）
+// ============================================
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  
+  createdAt DateTime @default(now())
+  
+  @@map("refresh_tokens")
+  @@index([token])
+  @@index([userId])
+}
+
+// ============================================
+// 1日あたりの利用回数（マネタイズ用）
+// ============================================
+// identifier: ログインユーザーは userId、ゲストは "guest:" + IP
+// date: YYYY-MM-DD（JST の日付で集計）
+// scanBase / recipeBase: 基本枠の使用回数（上限は usageLimits.ts）
+// scanReward / recipeReward: 動画視聴で追加した回数
+
+model DailyUsage {
+  id         String   @id @default(cuid())
+  identifier String   // userId or "guest:192.168.1.1"
+  date       String   // YYYY-MM-DD (JST)
+  scanBase   Int      @default(0)
+  scanReward Int      @default(0)
+  recipeBase Int      @default(0)
+  recipeReward Int    @default(0)
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([identifier, date])
+  @@index([identifier, date])
+  @@map("daily_usages")
+}
+
+// ============================================
+// 課金・プレミアム状態（RevenueCat 連携）
+// ============================================
+
+model UserEntitlement {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entitlementId String
+  isActive      Boolean  @default(false)
+  expiresAt     DateTime?
+  lastEventAt   DateTime?
+  source        String   @default("revenuecat")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("user_entitlements")
+  @@index([entitlementId])
+  @@index([isActive])
+}

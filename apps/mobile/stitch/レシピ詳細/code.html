@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- レシピ詳細 の画面デザインを確認するための静的プロトタイプ。 -->
+
+<html class="light" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee7c",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102218",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "Noto Sans JP", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>レシピ詳細</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111814] dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<div class="sticky top-0 z-50 flex items-center bg-white/90 dark:bg-background-dark/90 backdrop-blur-md p-4 justify-between border-b border-[#f0f4f2] dark:border-white/10">
+<div class="text-[#111814] dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<h2 class="text-[#111814] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">レシピ詳細</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex items-center justify-center rounded-full h-10 w-10 bg-transparent text-[#111814] dark:text-white">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<main class="max-w-md mx-auto pb-24">
+<!-- Header Image -->
+<div class="@container">
+<div class="px-0 @[480px]:px-4 @[480px]:py-3">
+<div class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden bg-zinc-200 @[480px]:rounded-xl min-h-80 shadow-inner" data-alt="Appetizing creamy avocado pasta with fresh basil leaves" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA4fyd6DqKCoFXODWe1udXM0Z-ZXrkr_3w7NdVso1RxPR2BQs4d5abIe6Zwt63P8A8Lts72PmzprqhzWXaw-vvjEQ11tRhBLcDr673bgvv1utGoVOlSIwOHtZxqHg1iJlx1bKambIgzA-m1BdL_HgGqguEEAsnNOeavgg0RoZ9onyS6L1EZJs0urJjYDYFVbwY2p7ieNtJCkfdkeNhN_Rl-QJjd6yn0VO3q2O9uUq5D4rMCBkWTJjipDdJQI4BDaIy5bFU3nVFqRj8");'>
+</div>
+</div>
+</div>
+<!-- Recipe Title & Meta -->
+<div class="px-4 pt-6">
+<h1 class="text-[#111814] dark:text-white tracking-light text-[32px] font-bold leading-tight">クリーミーアボカドパスタ</h1>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">冷蔵庫の余り物で作るAIおすすめレシピ</p>
+</div>
+<!-- Meta Chips -->
+<div class="flex gap-2 px-4 py-4 flex-wrap">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-[#f0f4f2] dark:bg-white/10 px-4">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<p class="text-[#111814] dark:text-white text-sm font-medium leading-normal">15分</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-[#f0f4f2] dark:bg-white/10 px-4">
+<span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+<p class="text-[#111814] dark:text-white text-sm font-medium leading-normal">初級</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-[#f0f4f2] dark:bg-white/10 px-4">
+<span class="material-symbols-outlined text-sm">local_fire_department</span>
+<p class="text-[#111814] dark:text-white text-sm font-medium leading-normal">450 kcal</p>
+</div>
+</div>
+<!-- Inventory Status -->
+<div class="mx-4 mb-6 p-3 rounded-lg bg-primary/10 border border-primary/20 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+<p class="text-sm font-bold text-[#111814] dark:text-white">冷蔵庫に 4/6 個の材料があります</p>
+</div>
+<!-- Ingredients Section -->
+<div class="pb-6">
+<h3 class="text-[#111814] dark:text-white text-lg font-bold leading-tight px-4 pb-4">材料 (2人分)</h3>
+<div class="space-y-1 px-4">
+<!-- Stocked Item -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-primary/5 border border-primary/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">パスタ (スパゲッティ)</span>
+</div>
+<span class="text-xs font-bold text-primary bg-white dark:bg-background-dark px-2 py-1 rounded">在庫あり</span>
+</div>
+<!-- Stocked Item -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-primary/5 border border-primary/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">完熟アボカド</span>
+</div>
+<span class="text-xs font-bold text-primary bg-white dark:bg-background-dark px-2 py-1 rounded">在庫あり</span>
+</div>
+<!-- Missing Item -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-300">radio_button_unchecked</span>
+<span class="text-sm font-medium">生クリーム</span>
+</div>
+<span class="text-xs text-gray-400">100ml</span>
+</div>
+<!-- Stocked Item -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-primary/5 border border-primary/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">ニンニク</span>
+</div>
+<span class="text-xs font-bold text-primary bg-white dark:bg-background-dark px-2 py-1 rounded">在庫あり</span>
+</div>
+<!-- Missing Item -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-300">radio_button_unchecked</span>
+<span class="text-sm font-medium">パルメザンチーズ</span>
+</div>
+<span class="text-xs text-gray-400">適量</span>
+</div>
+<!-- Stocked Item -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-primary/5 border border-primary/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-sm font-medium">オリーブオイル</span>
+</div>
+<span class="text-xs font-bold text-primary bg-white dark:bg-background-dark px-2 py-1 rounded">在庫あり</span>
+</div>
+</div>
+</div>
+<!-- Instructions Section -->
+<div class="pb-8">
+<h3 class="text-[#111814] dark:text-white text-lg font-bold leading-tight px-4 pb-4">作り方</h3>
+<div class="space-y-6 px-4">
+<div class="flex gap-4">
+<div class="flex-none w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-white text-sm">1</div>
+<div class="flex-1">
+<p class="text-sm leading-relaxed">鍋にたっぷりの湯を沸かし、塩（分量外）を加えてパスタを袋の表示通りに茹で始めます。</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-none w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-white text-sm">2</div>
+<div class="flex-1">
+<p class="text-sm leading-relaxed">アボカドは種と皮を除き、ボウルに入れてフォークで粗くつぶします。生クリーム、おろしニンニクを混ぜ合わせます。</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-none w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-white text-sm">3</div>
+<div class="flex-1">
+<p class="text-sm leading-relaxed">茹で上がったパスタをボウルに加え、ソースと手早く和えます。茹で汁で濃度を調整してください。</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-none w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-white text-sm">4</div>
+<div class="flex-1">
+<p class="text-sm leading-relaxed">皿に盛り、仕上げにパルメザンチーズと黒胡椒を振って完成です。</p>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Pro-tip Card -->
+<div class="mx-4 mb-10 p-5 rounded-xl bg-[#111814] dark:bg-white/10 text-white border border-white/20">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<span class="font-bold tracking-wide">AI プロのヒント</span>
+</div>
+<p class="text-sm leading-relaxed text-gray-300">
+                余ったアボカドの皮は、内側の果肉で手をマッサージすると天然の保湿オイルになります。また、種は水に浸しておくと観葉植物として育てることも可能ですよ！
+            </p>
+</div>
+</main>
+<!-- Floating Action Button Container -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-light dark:from-background-dark to-transparent">
+<div class="max-w-md mx-auto">
+<button class="w-full bg-primary hover:opacity-90 text-background-dark font-bold py-4 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.98]">
+<span class="material-symbols-outlined">play_circle</span>
+                料理を始める
+            </button>
+</div>
+</div>
+</body></html>
