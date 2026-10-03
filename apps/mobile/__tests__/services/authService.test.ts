@@ -82,6 +82,7 @@ function setupAuthService(options: SetupOptions = {}) {
     signInWithOAuth: jest.fn(),
     exchangeCodeForSession: jest.fn(),
     setSession: jest.fn(),
+    updateUser: jest.fn(),
   };
 
   const mockSupabase = {
@@ -449,6 +450,42 @@ describe("services/authService", () => {
   });
 
   describe("Google Sign In", () => {
+    it.each([
+      "smartchefai://auth/callback#access_token=stolen&refresh_token=stolen-refresh",
+      "smartchefai://auth/callback?code=valid&access_token=stolen",
+      "smartchefai://auth/callback",
+      "evilapp://auth/callback?code=valid",
+      "smartchefai://other/callback?code=valid",
+    ])("危険な OAuth コールバックを拒否する: %s", async (url) => {
+      const { authService, mocks } = setupAuthService({ supabaseConfigured: true });
+      mocks.supabaseAuth.signInWithOAuth.mockResolvedValue({
+        data: { url: "https://supabase.example/google-oauth" }, error: null,
+      });
+      mocks.webBrowser.openAuthSessionAsync.mockResolvedValue({ type: "success", url });
+
+      await expect(authService.signInWithGoogle()).rejects.toThrow();
+      expect(mocks.supabaseAuth.setSession).not.toHaveBeenCalled();
+      expect(mocks.supabaseAuth.exchangeCodeForSession).not.toHaveBeenCalled();
+      expect(mocks.supabaseAuth.getSession).not.toHaveBeenCalled();
+      expect(mocks.secureStorage.setItem).not.toHaveBeenCalled();
+    });
+
+    it("PKCE 交換に失敗したら既存セッションをログイン成功と扱わない", async () => {
+      const { authService, mocks } = setupAuthService({ supabaseConfigured: true });
+      mocks.supabaseAuth.signInWithOAuth.mockResolvedValue({
+        data: { url: "https://supabase.example/google-oauth" }, error: null,
+      });
+      mocks.webBrowser.openAuthSessionAsync.mockResolvedValue({
+        type: "success", url: "smartchefai://auth/callback?code=replayed-code",
+      });
+      mocks.supabaseAuth.exchangeCodeForSession.mockResolvedValue({
+        data: { session: null }, error: { message: "invalid verifier" },
+      });
+      await expect(authService.signInWithGoogle()).rejects.toThrow("invalid verifier");
+      expect(mocks.supabaseAuth.getSession).not.toHaveBeenCalled();
+      expect(mocks.secureStorage.setItem).not.toHaveBeenCalled();
+    });
+
     it("configureGoogleSignIn は Google モジュールが無くても例外にならない", () => {
       const { authService, mocks } = setupAuthService({ googleAvailable: false });
 
@@ -537,6 +574,8 @@ describe("services/authService", () => {
         "https://supabase.example/google-oauth",
         expect.any(String)
       );
+      expect(mocks.supabaseAuth.exchangeCodeForSession).toHaveBeenCalledWith("oauth-code");
+      expect(mocks.supabaseAuth.setSession).not.toHaveBeenCalled();
       expect(mocks.secureStorage.setItem).toHaveBeenCalled();
     });
 
@@ -572,6 +611,50 @@ describe("services/authService", () => {
         retryAfter: 90,
         message: "Too many requests",
       });
+    });
+  });
+
+  describe("PKCE password recovery", () => {
+    it("type パラメータのないコード付きリセットリンクでパスワードを更新する", async () => {
+      const { authService, mocks } = setupAuthService({ supabaseConfigured: true });
+      const url = "smartchefai://reset-password?code=recovery-code";
+      mocks.supabaseAuth.exchangeCodeForSession.mockResolvedValue({
+        data: { session: createSupabaseSession(), redirectType: "PASSWORD_RECOVERY" },
+        error: null,
+      });
+      mocks.supabaseAuth.updateUser.mockResolvedValue({ error: null });
+
+      expect(authService.isPasswordRecoveryLink(url)).toBe(true);
+      await authService.resetPasswordFromRecoveryLink(url, "NewPassword123");
+      expect(mocks.supabaseAuth.exchangeCodeForSession).toHaveBeenCalledWith("recovery-code");
+      expect(mocks.supabaseAuth.updateUser).toHaveBeenCalledWith({ password: "NewPassword123" });
+    });
+
+    it("通常の OAuth コードをリセット用途に流用できない", async () => {
+      const { authService, mocks } = setupAuthService({ supabaseConfigured: true });
+      mocks.supabaseAuth.exchangeCodeForSession.mockResolvedValue({
+        data: { session: createSupabaseSession(), redirectType: null }, error: null,
+      });
+      await expect(authService.resetPasswordFromRecoveryLink(
+        "smartchefai://reset-password?code=oauth-code&type=recovery", "NewPassword123"
+      )).rejects.toThrow("リセットリンクが無効");
+      expect(mocks.supabaseAuth.updateUser).not.toHaveBeenCalled();
+      expect(mocks.secureStorage.setItem).not.toHaveBeenCalled();
+      expect(mocks.supabaseAuth.signOut).toHaveBeenCalled();
+    });
+
+    it.each([
+      "smartchefai://reset-password#type=recovery&access_token=old&refresh_token=old",
+      "smartchefai://reset-password?type=recovery",
+      "evilapp://reset-password?code=recovery",
+      "smartchefai://auth/callback?code=recovery&type=recovery",
+    ])("不正なリセットリンクを拒否する: %s", async (url) => {
+      const { authService, mocks } = setupAuthService({ supabaseConfigured: true });
+      expect(authService.isPasswordRecoveryLink(url)).toBe(false);
+      await expect(authService.resetPasswordFromRecoveryLink(url, "NewPassword123"))
+        .rejects.toThrow("リセットリンクが無効");
+      expect(mocks.supabaseAuth.updateUser).not.toHaveBeenCalled();
+      expect(mocks.supabaseAuth.exchangeCodeForSession).not.toHaveBeenCalled();
     });
   });
 

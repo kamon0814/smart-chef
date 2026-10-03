@@ -29,7 +29,7 @@ flowchart LR
 | 認証・DB | Supabase Auth、PostgreSQL、Prisma | 認証と永続化をまとめ、既存の API 経路も段階的に移行するため |
 | 配信・検証 | Render、EAS Build、GitHub Actions | API とアプリを別々にビルドし、変更ごとに自動検証するため |
 
-買い物・冷蔵庫・保存レシピの Supabase JWT 経路では、API がユーザートークンを使って RLS を適用します。従来の JWT に対応する経路では Prisma のクエリをユーザー ID で絞ります。この移行期の二経路は、[買い物リストのサービス](apps/api/src/services/shoppingService.ts)で確認できます。
+Supabase JWT で認証した買い物・冷蔵庫の操作と保存レシピの取得・保存解除は、API がユーザートークンを使って RLS を適用します。保存レシピの追加は認証済み API の Prisma トランザクションで行います。API 独自の JWT と開発用認証の経路では、Prisma のクエリをユーザー ID で絞ります。[保存レシピのサービス](apps/api/src/services/savedRecipeService.ts)と[買い物リストのサービス](apps/api/src/services/shoppingService.ts)で確認できます。
 
 ## コードを読む順番
 
@@ -39,7 +39,7 @@ flowchart LR
 
 ## ローカルで動かす
 
-Node.js 20、npm、PostgreSQL または Supabase プロジェクト、OpenAI API キーが必要です。Google / Apple ログイン、広告、課金には各サービスの設定も必要です。実際のキーは Git に登録しません。
+Node.js、npm、Supabase プロジェクト、OpenAI API キーが必要です。CI の Node.js バージョンは [API CI](.github/workflows/api-ci.yml) と [モバイル CI](.github/workflows/ci.yml)で確認できます。Google / Apple ログイン、広告、課金には各サービスの設定も必要です。実際のキーは Git に登録しません。
 
 リポジトリのルートで実行します。
 
@@ -50,7 +50,7 @@ cp apps/api/.env.example apps/api/.env
 cp apps/mobile/.env.development.example apps/mobile/.env
 ~~~
 
-二つの環境ファイルに接続先と必要なキーを設定します。DB を新規作成する場合は [API のセットアップ](apps/api/README.md)を確認してください。起動はターミナルを分けて行います。
+二つの環境ファイルに接続先と必要なキーを設定します。[API のセットアップ](apps/api/README.md#ローカル起動)に従って DB のマイグレーションと Prisma Client の生成を済ませてから、ターミナルを分けて起動します。
 
 ~~~bash
 npm --prefix apps/api run dev
@@ -77,10 +77,10 @@ npm --prefix apps/mobile test -- --runInBand
 
 ## 運用と現在の制約
 
-- API は Render の既存サービスで動かし、Root Directory は apps/api。EAS コマンドは apps/mobile から実行します。
+- API のデプロイ設定は Render を前提とし、Root Directory は apps/api。EAS コマンドは apps/mobile から実行します。稼働環境への反映状況は[デプロイ手順](docs/PRODUCTION_API_SETUP.md)に沿って確認します。
 - 公開用の画面キャプチャと操作動画はまだリポジトリにありません。stitch 配下の画像はデザイン資料であり、実機の画面ではありません。
 - 依存パッケージの残る警告、Expo の互換性、Android の平文通信設定は公開前の確認事項です。
 - ログイン中に通信障害が起きた際の買い物リストの端末保存は、自動同期されません。
-- レガシー認証と Prisma / Supabase の二経路が残っています。統合方針の説明は[認証・DBの設計資料](apps/api/docs/SECURITY_ARCHITECTURE.md)を参照してください。
+- API 独自の JWT と Supabase JWT の両方に対応しています。DB の接続経路と保護範囲は[認証・DBの設計資料](apps/api/docs/SECURITY_ARCHITECTURE.md)を参照してください。
 
 [モバイルの詳細](apps/mobile/README.md) · [API の詳細](apps/api/README.md) · [公開ドキュメント](docs/README.md)

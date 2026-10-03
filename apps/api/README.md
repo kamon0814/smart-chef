@@ -18,13 +18,13 @@
 
 ## 認証とデータアクセス
 
-Supabase JWT を検証したリクエストでは、買い物リストなど一部のサービスがユーザートークン付きの Supabase クライアントを使います。この経路では RLS が適用されます。従来 JWT / 開発用認証の経路は Prisma を使い、クエリを userId で絞ります。両経路がある理由と境界は[買い物リストサービス](src/services/shoppingService.ts)にコメントしています。
+Supabase JWT を検証したリクエストでは、買い物リスト・冷蔵庫の操作と保存レシピの取得・保存解除にユーザートークン付きの Supabase クライアントを使い、RLS を適用します。保存レシピの追加は Prisma のトランザクションで行います。API 独自の JWT / 開発用認証の経路も Prisma を使い、クエリを userId で絞ります。接続経路は[保存レシピサービス](src/services/savedRecipeService.ts)と[買い物リストサービス](src/services/shoppingService.ts)で確認できます。
 
 AI 用の OpenAI キーと Supabase の service_role キーはサーバー環境変数で管理します。認証、回数制限、入力検証は [middleware](src/middleware/) で行います。
 
 ## ローカル起動
 
-Node.js 20、npm、PostgreSQL が必要です。AI を実際に呼ぶには OpenAI API キーも必要です。統合リポジトリのルートから実行します。
+Node.js、npm、Supabase プロジェクトが必要です。CI の Node.js バージョンは [API CI](../../.github/workflows/api-ci.yml)を参照してください。AI を実際に呼ぶには OpenAI API キーも必要です。統合リポジトリのルートから実行します。
 
 ~~~bash
 cd apps/api
@@ -32,14 +32,19 @@ npm ci
 cp .env.example .env
 ~~~
 
-.env に DATABASE_URL、32文字以上の JWT_SECRET、OPENAI_API_KEY を設定します。Supabase Auth を使う場合は SUPABASE_URL と認証用の設定も加えます。環境変数は [env.ts](src/config/env.ts) で検証されます。
+.env に DATABASE_URL、32文字以上の JWT_SECRET、OPENAI_API_KEY を設定します。モバイルから Supabase Auth を使う場合は、API に SUPABASE_URL、SUPABASE_ANON_KEY、アカウント削除用の SUPABASE_SERVICE_KEY も設定します。非対称署名の JWT は SUPABASE_URL から取得する JWKS で検証します。設定項目は [env.ts](src/config/env.ts)と[デプロイ手順](../../docs/PRODUCTION_API_SETUP.md#3-サーバーの環境変数を設定する)にまとめています。
+
+DATABASE_URL は Supabase の Connect 画面で取得します。常駐 API とマイグレーションには Session pooler または到達可能な Direct connection を使用します。リポジトリの SQL は Supabase の anon / authenticated ロールと auth.uid() を使うため、それらがない通常の PostgreSQL にそのまま適用する手順には対応していません。[Supabase の接続方法](https://supabase.com/docs/guides/database/connecting-to-postgres)も参照してください。
+
+空の開発用 DB では、以下でテーブルと RLS ポリシーを適用してから起動します。
 
 ~~~bash
 npm run prisma:generate
+npx prisma migrate deploy
 npm run dev
 ~~~
 
-空の開発用 DB にスキーマを適用する場合は、[マイグレーション](prisma/migrations/)の内容を確認してから `npx prisma migrate deploy` を実行します。RLS ポリシーも SQL に含まれます。既存の本番 DB への適用状態は別途確認が必要です。稼働確認は http://localhost:3000/health です。
+スキーマと RLS の定義は[マイグレーション](prisma/migrations/)で管理します。既存 DB は `npx prisma migrate status` で履歴を確認し、本番への適用は[デプロイ手順](../../docs/PRODUCTION_API_SETUP.md#4-デプロイと-db-反映)に従います。稼働確認は http://localhost:3000/health です。
 
 ## 品質確認
 
@@ -54,4 +59,5 @@ npm test -- --run
 ## 関連資料
 
 - [認証・RLS の説明](docs/SECURITY_ARCHITECTURE.md)
-- [DB 移行の経緯](docs/SUPABASE_POSTGRES_移行手順.md)
+- [RLS の適用範囲と権限検証](docs/RLS_EXPLANATION.md)
+- [API のデプロイ設定](../../docs/PRODUCTION_API_SETUP.md)

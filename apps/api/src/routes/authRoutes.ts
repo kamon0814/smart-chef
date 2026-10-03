@@ -3,8 +3,6 @@
  */
 
 import express from "express";
-import passport from "passport";
-import "../config/passport.js"; // Passport設定をロード
 import * as authController from "../controllers/authController.js";
 import * as oauthController from "../controllers/oauthController.js";
 import { authenticate } from "../middleware/auth.js";
@@ -81,48 +79,17 @@ router.delete(
 // OAuth 2.0 Routes
 // ============================================
 
-// Google OAuth
-router.get(
-  "/google",
-  passport.authenticate("google", {
-    scope: ["profile", "email"],
-    session: false,
-  })
+// アプリで使われていない旧ブラウザ認証は、URL へのトークン露出を防ぐため停止。
+router.all(
+  [
+    "/google", "/google/callback", "/google/error",
+    "/apple", "/apple/callback", "/apple/error",
+  ],
+  oauthController.rejectBrowserOAuth
 );
-
-router.get(
-  "/google/callback",
-  passport.authenticate("google", {
-    session: false,
-    failureRedirect: "/api/auth/google/error",
-  }),
-  oauthController.googleCallback
-);
-
-router.get("/google/error", oauthController.googleError);
 
 // モバイル用: IDトークン検証
 router.post("/google/verify", oauthLimiter, oauthController.googleVerify);
-
-// Apple Sign In
-router.get(
-  "/apple",
-  passport.authenticate("apple", {
-    scope: ["name", "email"],
-    session: false,
-  })
-);
-
-router.post(
-  "/apple/callback",
-  passport.authenticate("apple", {
-    session: false,
-    failureRedirect: "/api/auth/apple/error",
-  }),
-  oauthController.appleCallback
-);
-
-router.get("/apple/error", oauthController.appleError);
 
 // モバイル用: Identity トークン検証
 router.post("/apple/verify", oauthLimiter, oauthController.appleVerify);

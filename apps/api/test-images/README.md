@@ -20,9 +20,14 @@
 
 ## テスト実行方法
 
+apps/api から実行します。.env の OPENAI_API_KEY が必要です。このコマンドは API サーバーを経由せず OpenAI に画像を送信します。
+
 ```bash
 # 画像を認識
-npm run test-vision test-images/your-image.jpg
+npm run test-vision -- test-images/your-image.jpg
+
+# フォルダ内の対応画像をまとめて認識
+npm run test-vision
 ```
 
 ## サンプル画像の取得

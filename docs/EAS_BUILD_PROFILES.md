@@ -1,18 +1,46 @@
-# EAS ビルドプロファイルの使い分け
+# EAS ビルドプロファイル
 
-| プロファイル | いつ使う | 配布方法 | API接続先 | 主な用途 |
-|-------------|----------|----------|-----------|----------|
-| **development** | 日常開発 | 内部のみ（インストール用リンク） | ローカル `http://localhost:3000` | 実機で開発。PCで `npm run dev` したAPIに繋ぐ。Expo Dev Client 入り。 |
-| **preview** | 本番APIでテストしたいとき | 内部のみ（インストール用リンク or 配布URL） | 本番 `https://smart-chef-api-tcjg.onrender.com` | ストア審査なしで「本番と同じ環境」を試す。TestFlight には出さない。 |
-| **production** | 審査提出・リリース用 | **App Store Connect / TestFlight** に提出 | 本番（上記と同じ） | **TestFlight 配布・App Store 申請**用。ビルド番号が自動で上がる。 |
+設定の一次情報は [eas.json](../apps/mobile/eas.json)です。以下はその build / submit 設定に対応しています。[Expo のプロファイル説明](https://docs.expo.dev/build/eas-json/)も参照してください。
 
-## まとめ
+| プロファイル | 用途 | 配布方法 | API 接続先 | 開発フラグ |
+| --- | --- | --- | --- | --- |
+| development | 開発クライアントでの実機開発 | internal | ローカル API | true |
+| preview | 実機での配布前確認 | internal | 本番 API | false |
+| production | TestFlight / ストア向け | store（既定値） | 本番 API | false |
+| production-ad-debug | テスト広告 ID を使う確認用ビルド | store（既定値） | 本番 API | false |
 
-- **TestFlight 用 = production ビルド** を提出する。
-- **preview** は「本番APIに繋いだビルドを、ストア経由ではなく自分用に配布して試す」とき。
-- **development** は「実機で開発するとき（API はローカル）」用。
+preview は本番 API に接続するため、DB に書き込む操作は本番データに反映されます。現在の設定に独立したステージング接続先はありません。
 
-コマンド例:
-- TestFlight 提出用: `npm run build:ios:production` → 完了後 `eas submit --platform ios --latest`
-- 本番APIで内部テスト: `npm run build:ios:preview`
-- 開発用実機ビルド: `npm run build:ios:development`
+preview / production / production-ad-debug は `environment=production` を明示し、同じ EAS production 環境の Supabase・課金設定を読み込みます。API の接続先と開発フラグは各プロファイルの `env` で設定します。
+
+production と production-ad-debug は autoIncrement が有効です。production-ad-debug は `EXPO_PUBLIC_ADMOB_USE_TEST_IDS=true` を設定します。ビルド番号の管理は `cli.appVersionSource=remote` です。
+
+## 実行場所とコマンド
+
+apps/mobile から実行します。
+
+~~~bash
+# 開発用
+npm run build:ios:development
+
+# 内部配布用
+npm run build:ios:preview
+
+# TestFlight / ストア向け
+npm run build:ios:production
+
+# テスト広告の確認用
+npx eas-cli build --platform ios --profile production-ad-debug
+~~~
+
+Android は package.json の `build:android:development` / `build:android:preview` / `build:android:production` を使います。
+
+## iOS の提出
+
+eas.json の submit.production に App Store Connect のアプリ ID を設定しています。提出対象の production ビルドを選択します。
+
+~~~bash
+npx eas-cli submit --platform ios --profile production
+~~~
+
+production-ad-debug も store 配布形式なので、提出するビルドを取り違えないよう ID とプロファイルを確認してください。提出先の設定やストア上の処理状態は EAS / App Store Connect 側で確認します。

@@ -3,12 +3,11 @@
  * 保存レシピのCRUD（ユーザー紐づけ: FavoriteRecipe + Recipe）
  */
 
-import { nanoid } from "nanoid";
 import { z } from "zod";
 import prisma from "../config/database.js";
 import { getSupabaseAdmin } from "../config/supabase.js";
 import { getUserDataClient, type AuthContext } from "./userDataClient.js";
-import { TooManyRequestsError } from "../utils/errors.js";
+import { TooManyRequestsError, UnauthorizedError } from "../utils/errors.js";
 
 const SAVED_RECIPES_LIMITS = {
   free: 30,
@@ -149,60 +148,28 @@ export async function saveRecipe(
   options: { isPaid?: boolean } = {},
   context?: AuthContext
 ) {
-  const supabase = getUserDataClient(context);
-  if (supabase) {
-    const { count, error: countError } = await supabase
-      .from("favorite_recipes")
-      .select("id", { count: "exact", head: true })
-      .eq("userId", userId);
-    if (countError) {
-      throw new Error(countError.message);
+  // Supabase 認証の設定不足は引き続き拒否する。書き込みは認証済み API に限定し、
+  // PostgREST の authenticated ロールには INSERT を許可しない。
+  getUserDataClient(context);
+  return prisma.$transaction(async (tx) => {
+    // 同一ユーザーの保存を直列化し、同時リクエストによる件数制限の迂回を防ぐ。
+    const users = await tx.$queryRaw<{ id: string }[]>`
+      SELECT "id" FROM "users" WHERE "id" = ${userId} FOR UPDATE
+    `;
+    if (users.length === 0) {
+      throw new UnauthorizedError("ユーザーが見つかりません");
     }
-    assertWithinSavedRecipeLimit(count ?? 0, options.isPaid ?? false);
+    const savedCount = await tx.favoriteRecipe.count({ where: { userId } });
+    assertWithinSavedRecipeLimit(savedCount, options.isPaid ?? false);
 
-    // Prisma の @default(cuid()) は Data API 経由では働かないため ID を渡す。
-    const recipeId = nanoid();
-    const favoriteId = nanoid();
-    const data = recipeToDb(recipe);
-    const now = new Date().toISOString();
-    const { data: created, error } = await supabase
-      .from("recipes")
-      .insert({
-        id: recipeId,
-        ...data,
-        viewCount: 0,
-        updatedAt: now,
-      })
-      .select("*")
-      .single();
-    if (error || !created) {
-      throw new Error(error?.message || "Failed to create recipe");
-    }
-    const { error: favError } = await supabase
-      .from("favorite_recipes")
-      .insert({
-        id: favoriteId,
-        userId,
-        recipeId: created.id,
-      });
-    if (favError) {
-      throw new Error(favError.message);
-    }
-
+    const created = await tx.recipe.create({
+      data: { ...recipeToDb(recipe), viewCount: 0 },
+    });
+    await tx.favoriteRecipe.create({
+      data: { userId, recipeId: created.id },
+    });
     return dbToRecipe(created);
-  }
-
-  const savedCount = await prisma.favoriteRecipe.count({ where: { userId } });
-  assertWithinSavedRecipeLimit(savedCount, options.isPaid ?? false);
-
-  const data = recipeToDb(recipe);
-  const created = await prisma.recipe.create({
-    data: { ...data, viewCount: 0 },
   });
-  await prisma.favoriteRecipe.create({
-    data: { userId, recipeId: created.id },
-  });
-  return dbToRecipe(created);
 }
 
 export async function unsaveRecipe(

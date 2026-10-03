@@ -3,7 +3,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { prismaMock, getSupabaseUserClientMock } = vi.hoisted(() => ({
   prismaMock: {
-    favoriteRecipe: { findMany: vi.fn(), count: vi.fn() },
+    $transaction: vi.fn(),
+    $queryRaw: vi.fn(),
+    favoriteRecipe: { findMany: vi.fn(), count: vi.fn(), create: vi.fn() },
     recipe: { create: vi.fn() },
   },
   getSupabaseUserClientMock: vi.fn(),
@@ -34,7 +36,11 @@ const recipeRow = {
 };
 
 describe("savedRecipeService", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.resetAllMocks();
+    prismaMock.$transaction.mockImplementation((operation) => operation(prismaMock));
+    prismaMock.$queryRaw.mockResolvedValue([{ id: "user-1" }]);
+  });
 
   it("Supabase の結合結果と JSON 列を API 応答へ変換する", async () => {
     const query = { select: vi.fn(), eq: vi.fn(), order: vi.fn() };
@@ -74,5 +80,40 @@ describe("savedRecipeService", () => {
       })
     ).rejects.toThrow();
     expect(prismaMock.recipe.create).not.toHaveBeenCalled();
+  });
+
+  it("Supabase ユーザーの保存も API のトランザクションで本人に紐づける", async () => {
+    const from = vi.fn();
+    getSupabaseUserClientMock.mockReturnValue({ from });
+    prismaMock.favoriteRecipe.count.mockResolvedValue(29);
+    prismaMock.recipe.create.mockResolvedValue(recipeRow);
+    const result = await saveRecipe("user-1", {
+      title: "トマトスープ", time: 20, ingredients: [], steps: [],
+    }, {}, { authProvider: "supabase", authToken: "user-token" });
+
+    expect(result.id).toBe("recipe-1");
+    expect(prismaMock.$queryRaw.mock.calls[0][1]).toBe("user-1");
+    expect(prismaMock.favoriteRecipe.count).toHaveBeenCalledWith({ where: { userId: "user-1" } });
+    expect(prismaMock.favoriteRecipe.create).toHaveBeenCalledWith({
+      data: { userId: "user-1", recipeId: "recipe-1" },
+    });
+    expect(from).not.toHaveBeenCalled();
+  });
+
+  it("削除済みユーザーでは保存しない", async () => {
+    prismaMock.$queryRaw.mockResolvedValue([]);
+    await expect(saveRecipe("deleted-user", {
+      title: "スープ", time: 20, ingredients: [], steps: [],
+    })).rejects.toMatchObject({ statusCode: 401 });
+    expect(prismaMock.recipe.create).not.toHaveBeenCalled();
+  });
+
+  it("Supabase 設定不足を管理用 DB 接続で回避しない", async () => {
+    getSupabaseUserClientMock.mockReturnValue(null);
+    await expect(saveRecipe("user-1", {
+      title: "スープ", time: 20, ingredients: [], steps: [],
+    }, {}, { authProvider: "supabase", authToken: "user-token" }))
+      .rejects.toThrow("Supabase user client is not configured");
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 });

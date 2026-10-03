@@ -7,12 +7,13 @@
 | development | 開発用クライアント | ローカル API | true |
 | preview | 実機での配布前確認 | 本番 API | false |
 | production | TestFlight / ストア向け | 本番 API | false |
+| production-ad-debug | テスト広告 ID での確認 | 本番 API | false |
 
-ローカル開発では apps/mobile/.env.development.example を .env にコピーします。実機では localhost が PC を指さないため、端末から到達できる API URL に変えます。preview と production のビルドでは eas.json の HTTPS URL を使用します。
+ローカル開発では apps/mobile/.env.development.example を .env にコピーします。実機では localhost が PC を指さないため、端末から到達できる API URL に変えます。preview / production / production-ad-debug のビルドでは eas.json の HTTPS URL を使用します。preview も本番 API に接続し、独立したステージング環境は設定していません。各プロファイルの配布形式とコマンドは [EAS ビルドプロファイル](EAS_BUILD_PROFILES.md)を参照してください。
 
 ## 公開値と秘密値
 
-EXPO_PUBLIC_ で始まる設定はアプリに組み込まれます。Supabase の anon キーや OAuth クライアント ID は公開前提の値です。OpenAI キー、DB 接続文字列、Supabase の service_role キー、RevenueCat のサーバー用秘密鍵は [API 側の環境変数](../apps/api/.env.example)にだけ置きます。実際の .env は Git に含めません。
+EXPO_PUBLIC_ で始まる設定はアプリに組み込まれます。Supabase の anon キー、OAuth クライアント ID、RevenueCat の Public SDK Key は公開前提の値です。OpenAI キー、DB 接続文字列、Supabase の service_role キー、RevenueCat の Secret API key と Webhook シークレットは [API 側の環境変数](../apps/api/.env.example)にだけ置きます。実際の .env は Git に含めません。
 
 ## 配布前の確認
 

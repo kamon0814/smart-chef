@@ -296,11 +296,42 @@ function getSessionFromIdTokenResult(
   return null;
 }
 
-async function getSessionFromOAuthCallback(callbackUrl: string): Promise<Session> {
+function matchesRedirectUrl(url: string, expectedUrl: string): boolean {
+  try {
+    const actual = new URL(url);
+    const expected = new URL(expectedUrl);
+    return (
+      actual.protocol === expected.protocol &&
+      actual.host === expected.host &&
+      actual.pathname === expected.pathname &&
+      !actual.username && !actual.password
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** PKCE のリセットリンクは type ではなく code を返す。トークン入り URL は受け付けない。 */
+export function isPasswordRecoveryLink(url: string): boolean {
+  if (!matchesRedirectUrl(url, getSupabasePasswordResetRedirectUrl())) return false;
+  const params = parseAuthCallbackParams(url);
+  return !!params.get("code") &&
+    !params.has("access_token") && !params.has("refresh_token") &&
+    (!params.has("type") || params.get("type") === "recovery");
+}
+
+async function getSessionFromOAuthCallback(
+  callbackUrl: string,
+  expectedUrl: string,
+  requireRecovery = false
+): Promise<Session> {
   if (!supabase) {
     throw new Error("Supabaseが設定されていません");
   }
 
+  if (!matchesRedirectUrl(callbackUrl, expectedUrl)) {
+    throw new Error("認証リンクの送信先が不正です");
+  }
   const params = parseAuthCallbackParams(callbackUrl);
   const callbackError =
     params.get("error_description") ?? params.get("error") ?? null;
@@ -308,39 +339,28 @@ async function getSessionFromOAuthCallback(callbackUrl: string): Promise<Session
     throw new Error(callbackError);
   }
 
+  if (params.has("access_token") || params.has("refresh_token")) {
+    throw new Error("この認証リンクは使用できません。認証をやり直してください");
+  }
   const code = params.get("code");
   if (code) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (error || !data.session) {
-      const msg = toErrorMessage(error, "Google認証セッションの確立に失敗しました");
+      const msg = toErrorMessage(error, "認証セッションの確立に失敗しました");
       if (error) {
         logger.warn("exchangeCodeForSession failed", { message: (error as { message?: string }).message });
       }
       throw new Error(msg);
     }
-    return data.session;
-  }
-
-  const accessToken = params.get("access_token");
-  const refreshToken = params.get("refresh_token");
-  if (accessToken && refreshToken) {
-    const { data, error } = await supabase.auth.setSession({
-      access_token: accessToken,
-      refresh_token: refreshToken,
-    });
-    if (error || !data.session) {
-      throw new Error(
-        toErrorMessage(error, "Google認証セッションの確立に失敗しました")
-      );
+    // redirectType は URL の申告ではなく、SDK が端末内の verifier と共に保存した用途。
+    if (requireRecovery && (data as { redirectType?: string }).redirectType !== "PASSWORD_RECOVERY") {
+      await supabase.auth.signOut();
+      throw new Error("リセットリンクが無効、または期限切れです");
     }
     return data.session;
   }
 
-  const fallbackSession = await getSupabaseSessionWithRetry();
-  if (!fallbackSession) {
-    throw new Error("Google認証セッションを取得できませんでした");
-  }
-  return fallbackSession;
+  throw new Error("認証コードがありません。認証をやり直してください");
 }
 
 async function signInWithGoogleViaSupabaseOAuth(): Promise<{
@@ -383,7 +403,7 @@ async function signInWithGoogleViaSupabaseOAuth(): Promise<{
     throw new Error("Googleログインがキャンセルされました");
   }
 
-  const session = await getSessionFromOAuthCallback(result.url);
+  const session = await getSessionFromOAuthCallback(result.url, redirectTo);
   const tokens = tokensFromSession(session);
   await saveTokens(tokens);
 
@@ -811,14 +831,15 @@ export async function resetPasswordFromRecoveryLink(
     throw new Error("パスワードは8文字以上にしてください");
   }
 
-  const params = parseAuthCallbackParams(recoveryUrl);
-  const type = params.get("type");
-  if (type !== "recovery") {
+  if (!isPasswordRecoveryLink(recoveryUrl)) {
     throw new Error("リセットリンクが無効、または期限切れです");
   }
 
-  // リカバリーリンクから session を作る（code/access_token 両対応）
-  const session = await getSessionFromOAuthCallback(recoveryUrl);
+  const session = await getSessionFromOAuthCallback(
+    recoveryUrl,
+    getSupabasePasswordResetRedirectUrl(),
+    true
+  );
   const tokens = tokensFromSession(session);
   await saveTokens(tokens);
 

@@ -45,11 +45,6 @@ export default function ResetPasswordScreen() {
   const [toastMessage, setToastMessage] = useState("");
   const [toastType, setToastType] = useState<"success" | "error">("success");
 
-  const isRecoveryLink = (url: string): boolean => {
-    // Supabase の recovery リンクは通常 `type=recovery` を含む（hash/query どちらでも）
-    return /(^|[?#&])type=recovery([&#]|$)/.test(url);
-  };
-
   useEffect(() => {
     let mounted = true;
 
@@ -58,14 +53,14 @@ export default function ResetPasswordScreen() {
         // app が起動済みでディープリンクが飛んできた場合、画面マウント時には
         // getInitialURL では取得できないことがあるため、全体ストアからも拾う。
         const cached = peekLastDeepLinkUrl();
-        if (mounted && cached && isRecoveryLink(cached)) {
+        if (mounted && cached && authService.isPasswordRecoveryLink(cached)) {
           consumeLastDeepLinkUrl();
           setRecoveryUrl(cached);
           return;
         }
 
         const url = await Linking.getInitialURL();
-        if (mounted && url && isRecoveryLink(url)) {
+        if (mounted && url && authService.isPasswordRecoveryLink(url)) {
           setRecoveryUrl(url);
         }
       } catch {
@@ -75,7 +70,7 @@ export default function ResetPasswordScreen() {
     loadInitialUrl();
 
     const subscription = Linking.addEventListener("url", ({ url }) => {
-      if (isRecoveryLink(url)) {
+      if (authService.isPasswordRecoveryLink(url)) {
         setRecoveryUrl(url);
       }
     });

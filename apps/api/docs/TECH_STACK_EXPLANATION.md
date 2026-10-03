@@ -1,6 +1,6 @@
 # スマシェフの技術構成
 
-この文書は現在の統合リポジトリに対応しています。旧 SQLite / Vercel 構成の説明は現行の動作を表しません。
+この文書は、リポジトリの実装と設定に基づいてアプリ・API・DB の構成を説明します。
 
 ## 全体像
 
@@ -26,9 +26,9 @@ flowchart LR
 
 ## Prisma と Supabase を両方使う理由
 
-Prisma と Supabase は別々の DB ではありません。どちらも同じ PostgreSQL に接続します。Prisma はスキーマ管理と既存 API の DB 操作に使います。買い物リスト・冷蔵庫・保存レシピの Supabase 認証経路では、ユーザー JWT を付けた Supabase クライアントを使い、RLS を適用します。
+Prisma と Supabase は、同じ Supabase プロジェクトの PostgreSQL に接続する設定を前提にしています。Prisma はスキーマ管理とサーバー側の DB 操作に使います。Supabase JWT で認証した買い物リスト・冷蔵庫の操作と保存レシピの取得・保存解除では、ユーザー JWT を付けた Supabase クライアントを使い、RLS を適用します。保存レシピの追加は [savedRecipeService.ts](../src/services/savedRecipeService.ts) の Prisma トランザクションに限定します。
 
-従来 JWT と開発用認証の経路は Prisma に残っています。Prisma の DB 接続にはユーザー JWT が付かないため、この経路のユーザー分離は各クエリの userId 条件で行います。[shoppingService.ts](../src/services/shoppingService.ts)に二経路の実例があります。この併存は移行コストを抑える一方、両経路のテストと権限確認が必要です。
+API 独自の JWT と開発用認証の経路も Prisma を使います。Prisma の DB 接続にはユーザー JWT が付かないため、この経路のユーザー分離は各クエリの userId 条件で行います。[shoppingService.ts](../src/services/shoppingService.ts)に二経路の実例があります。両経路のテストと権限確認が必要です。
 
 ## 1 リクエストの例：買い物リスト取得
 

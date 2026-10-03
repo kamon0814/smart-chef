@@ -8,124 +8,14 @@ import jwt from "jsonwebtoken";
 import jwksClient from "jwks-rsa";
 import { env } from "../config/env.js";
 import * as oauthService from "../services/oauthService.js";
-import { ApiResponse, User } from "../types/index.js";
+import { ApiResponse } from "../types/index.js";
 
-/**
- * Google OAuth コールバック
- * GET /api/auth/google/callback
- */
-export async function googleCallback(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
-  try {
-    if (!req.user) {
-      throw new Error("認証に失敗しました");
-    }
-
-    const user = req.user as User;
-    const tokens = await oauthService.authenticateOAuthUser(user);
-
-    // モバイルアプリの場合：ディープリンクでトークンを返す
-    // Webの場合：クライアントページにリダイレクト
-    if (env.server.isDevelopment) {
-      // 開発環境：JSONで返す
-      const response: ApiResponse = {
-        success: true,
-        data: {
-          user: {
-            id: user.id,
-            email: user.email,
-            name: user.name,
-            avatar: user.avatar,
-          },
-          tokens,
-        },
-        message: "Google認証が完了しました",
-      };
-      res.json(response);
-    } else {
-      // 本番環境：ディープリンクまたはリダイレクト
-      const deepLink = `smartchef://auth/callback?token=${tokens.accessToken}&refreshToken=${tokens.refreshToken}`;
-      res.redirect(deepLink);
-    }
-  } catch (error) {
-    next(error);
-  }
-}
-
-/**
- * Google OAuth エラーハンドラ
- */
-export function googleError(
-  _req: Request,
-  res: Response,
-  _next: NextFunction
-) {
-  const response: ApiResponse = {
+/** 旧ブラウザ認証は停止。モバイルは Supabase PKCE または ID トークン検証を使う。 */
+export function rejectBrowserOAuth(_req: Request, res: Response): void {
+  res.status(410).json({
     success: false,
-    error: "Google認証に失敗しました",
-  };
-  res.status(401).json(response);
-}
-
-/**
- * Apple Sign In コールバック
- * POST /api/auth/apple/callback
- */
-export async function appleCallback(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
-  try {
-    if (!req.user) {
-      throw new Error("認証に失敗しました");
-    }
-
-    const user = req.user as User;
-    const tokens = await oauthService.authenticateOAuthUser(user);
-
-    if (env.server.isDevelopment) {
-      // 開発環境：JSONで返す
-      const response: ApiResponse = {
-        success: true,
-        data: {
-          user: {
-            id: user.id,
-            email: user.email,
-            name: user.name,
-            avatar: user.avatar,
-          },
-          tokens,
-        },
-        message: "Apple認証が完了しました",
-      };
-      res.json(response);
-    } else {
-      // 本番環境：ディープリンクまたはリダイレクト
-      const deepLink = `smartchef://auth/callback?token=${tokens.accessToken}&refreshToken=${tokens.refreshToken}`;
-      res.redirect(deepLink);
-    }
-  } catch (error) {
-    next(error);
-  }
-}
-
-/**
- * Apple Sign In エラーハンドラ
- */
-export function appleError(
-  _req: Request,
-  res: Response,
-  _next: NextFunction
-) {
-  const response: ApiResponse = {
-    success: false,
-    error: "Apple認証に失敗しました",
-  };
-  res.status(401).json(response);
+    error: "この認証方法は終了しました。アプリからログインしてください。",
+  });
 }
 
 // ============================================
