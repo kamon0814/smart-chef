@@ -44,7 +44,9 @@
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "POST_NOTIFICATIONS",
-        "android.permission.CAMERA",
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
       ],
       "package": "com.smartchef.ai"
@@ -67,7 +69,9 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "食材をスキャンしてレシピを提案するためにカメラを使用します"
+          "cameraPermission": "食材をスキャンしてレシピを提案するためにカメラを使用します",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
         }
       ],
       ["expo-apple-authentication"],
